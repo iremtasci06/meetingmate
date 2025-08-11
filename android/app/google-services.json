@@ -1,0 +1,46 @@
+{
+  "project_info": {
+    "project_number": "565689071305",
+    "project_id": "meetingmate-aacdb",
+    "storage_bucket": "meetingmate-aacdb.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:565689071305:android:286bb0e606421a44e83f18",
+        "android_client_info": {
+          "package_name": "com.example.meetingmate"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "565689071305-if9o1laoglckd4vo39vnobbqnr2kovii.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyBWIaids6bXCJ2BdF4WglonyaNOAaqQT8A"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "565689071305-if9o1laoglckd4vo39vnobbqnr2kovii.apps.googleusercontent.com",
+              "client_type": 3
+            },
+            {
+              "client_id": "565689071305-346blco5cc4b9ukg7tf53idf48pmehde.apps.googleusercontent.com",
+              "client_type": 2,
+              "ios_info": {
+                "bundle_id": "com.example.meetingmate"
+              }
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

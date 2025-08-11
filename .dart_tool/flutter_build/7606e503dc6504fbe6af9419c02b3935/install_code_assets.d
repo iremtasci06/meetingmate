@@ -1,0 +1,1 @@
+ C:\\Users\\ASUS\\Desktop\\mobil\\meetingmate-master\\.dart_tool\\flutter_build\\7606e503dc6504fbe6af9419c02b3935\\native_assets.json: 
