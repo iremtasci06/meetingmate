@@ -4,6 +4,7 @@ import 'package:meetingmate/Pages/History/NotePage.dart';
 import 'package:meetingmate/Pages/Login/loginpage.dart';
 import 'package:meetingmate/all.providers.dart';
 import 'package:meetingmate/services/notes_services.dart';
+import 'package:meetingmate/settings/settings.dart';
 import 'package:meetingmate/viewmodels/note_viewmodel.dart';
 import 'package:meetingmate/viewmodels/user_viewmodel.dart';
 import 'package:provider/provider.dart';
@@ -22,6 +23,9 @@ void main() async {
        ChangeNotifierProvider(create: (_) => UserViewModel()),
        ChangeNotifierProvider(create: (_) => PasswordVisibilityProvider()),
        ChangeNotifierProvider(create: (_)=> CalendarViewModel()),
+       ChangeNotifierProvider<SettingsManager>(
+         create: (_) => SettingsManager(), // factory constructor hep aynı instance'ı döndürüyor
+       ),
      ],
        child: const MyApp(),)
       );
@@ -33,8 +37,12 @@ class MyApp extends StatelessWidget {
   // This widget is the root of your application.
   @override
   Widget build(BuildContext context) {
+    final theme = context.watch<SettingsManager>().theme;
     return MaterialApp(
       debugShowCheckedModeBanner: false,
+      theme: ThemeData(
+        brightness: theme == "dark" ? Brightness.dark : Brightness.light,
+      ),
       home: LoginScreen(),
     );
   }

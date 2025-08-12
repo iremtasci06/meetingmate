@@ -7,7 +7,6 @@ import 'package:meetingmate/services/notes_services.dart';
 import 'package:meetingmate/utils/appBar.dart';
 import 'package:meetingmate/utils/color.dart';
 import 'package:meetingmate/utils/fonts.dart';
-import 'package:meetingmate/viewmodels/note_viewmodel.dart';
 import 'package:provider/provider.dart';
 
 class AddNotePage extends StatefulWidget {
@@ -20,7 +19,18 @@ class AddNotePage extends StatefulWidget {
 
 class _AddNotePageState extends State<AddNotePage> {
   final _newtodocontroller = TextEditingController();
-
+  @override
+  void initState() {
+    super.initState();
+    Future.microtask(() =>
+        Provider.of<NoteService>(context, listen: false).fetchChooiseNotes(widget.time)
+    );
+  }
+  @override
+  void dispose() {
+    _newtodocontroller.dispose();
+    super.dispose();
+  }
   @override
   Widget build(BuildContext context) {
     return Scaffold(
@@ -45,7 +55,6 @@ class _AddNotePageState extends State<AddNotePage> {
   }
 
   Widget GorevTextField(TextEditingController _newtodocontroller, BuildContext context) {
-    final noteVM = Provider.of<NoteViewModel>(context, listen: false);
     return TextField(
       controller: _newtodocontroller,
       style: TextStyle(
@@ -69,7 +78,7 @@ class _AddNotePageState extends State<AddNotePage> {
           note: newTodo.trim(),
         );
 
-        await noteVM.saveNote(newNote);
+        await context.read<NoteService>().saveNote(newNote);
 
         _newtodocontroller.clear();
       },

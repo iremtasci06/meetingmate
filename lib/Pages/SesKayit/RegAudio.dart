@@ -119,7 +119,7 @@ class _RegaudioPageState extends State<RegaudioPage> {
                     padding: const EdgeInsets.only(top: 20.0),
                     child: Text(
                       'Kayıt dosyası: ${_filePath!.split('/').last}',
-                      style: const TextStyle(color: Colors.white),
+                      style: const TextStyle(color: Colors.black),
                     ),
                   ),
               ],

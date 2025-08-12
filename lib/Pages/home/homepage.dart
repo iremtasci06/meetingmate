@@ -1,19 +1,22 @@
 import 'package:flutter/material.dart';
+import 'package:meetingmate/settings/settings.dart';
 import 'package:meetingmate/utils/appBar.dart';
 import 'package:meetingmate/Pages/Notes/Calendar.dart';
 import 'package:meetingmate/Pages/Extend/ExtendPage.dart';
 import 'package:meetingmate/Pages/History/History.dart';
 import 'package:meetingmate/Pages/SesKayit/Todaymeetings.dart';
 import 'package:meetingmate/utils/color.dart';
+import 'package:provider/provider.dart';
 
 class AnasayfaPage extends StatelessWidget {
   const AnasayfaPage({super.key});
 
   @override
   Widget build(BuildContext context) {
+    final settings = context.watch<SettingsManager>();
     double widthscreen = MediaQuery.of(context).size.width;
     return Scaffold(
-      backgroundColor: AppColors.black,
+      backgroundColor:Colors.black,
       appBar: CustomAppBar(
         title: 'MeetingMate Home',
       ),
@@ -76,8 +79,8 @@ class AnasayfaPage extends StatelessWidget {
                         },
                       ),
                       _buildHomeButton(
-                        icon: Icons.upload_file,
-                        label: "Notu Dışa Aktar",
+                        icon: Icons.settings,
+                        label: "Ayarlar",
                         onTap: () {
                           Navigator.push(
                               context,
