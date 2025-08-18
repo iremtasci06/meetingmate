@@ -1,16 +1,16 @@
-
 import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:meetingmate/models/users_model.dart';
 
-
-class UserService{
+class UserService {
   final FirebaseAuth _auth = FirebaseAuth.instance;
   final CollectionReference usersCollection =
-      FirebaseFirestore.instance.collection('kullanicilar');
+  FirebaseFirestore.instance.collection('kullanicilar');
 
+  /// Kullanıcı ekleme (register)
   Future<String?> addUser(Users user) async {
     try {
+      // Kullanıcı adı çakışması kontrolü
       final query = await usersCollection
           .where('kullaniciAdi', isEqualTo: user.name)
           .limit(1)
@@ -20,50 +20,84 @@ class UserService{
         return 'Bu kullanıcı adı zaten alınmış.';
       }
 
-      final UserCredential userCredential = await _auth.createUserWithEmailAndPassword(
+      // Firebase Authentication'da oluştur
+      final UserCredential userCredential =
+      await _auth.createUserWithEmailAndPassword(
         email: user.email,
-        password: user.sifre,
+        password: user.sifre!,
       );
+
+      // Firestore'a ekle (şifre yok)
       await usersCollection.doc(userCredential.user!.uid).set(user.toMap());
 
       return null; // Başarılı
+    } on FirebaseAuthException catch (e) {
+      return "Kayıt hatası: ${e.message}";
     } catch (e) {
-      return e.toString();
-    }  // Hata varsa mesaj döndür
+      return "Bilinmeyen hata: $e";
+    }
   }
 
-  Future<void> deleteUser(String userId) async{
-    await usersCollection.doc(userId).delete();
-  }
-
-  Future<String?> loginUser(String name,String sifre) async{
+  /// Kullanıcı giriş (login)
+  Future<String?> loginUser(String name, String sifre) async {
     try {
-    final query = await usersCollection.where('kullaniciAdi', isEqualTo: name).limit(1).get();
+      // Kullanıcı adından email bul
+      final query = await usersCollection
+          .where('kullaniciAdi', isEqualTo: name)
+          .limit(1)
+          .get();
 
-    if (query.docs.isEmpty) {
-      return "Kullanıcı bulunamadı.";
-    }
+      if (query.docs.isEmpty) {
+        return "Kullanıcı bulunamadı.";
+      }
 
-    final email = query.docs.first['email'];
+      final data = query.docs.first.data() as Map<String, dynamic>;
+      final email = data['email'];
+      if (email == null || email.isEmpty) {
+        return "Kullanıcı e-posta bilgisi bulunamadı.";
+      }
 
-    await FirebaseAuth.instance.signInWithEmailAndPassword(
-      email: email,
-      password: sifre,
-    );
+      // FirebaseAuth ile giriş yap
+      await _auth.signInWithEmailAndPassword(
+        email: email,
+        password: sifre,
+      );
 
-    return null; // Giriş başarılı
-  } on FirebaseAuthException catch (e) {
-        return "Giriş hatası: ${e.message}";
+      return null; // Başarılı
+    } on FirebaseAuthException catch (e) {
+      return "Giriş hatası: ${e.message}";
     } catch (e) {
-        return "Bilinmeyen hata: $e";
+      return "Bilinmeyen hata: $e";
     }
-}
-
-  Stream<List<Users>> getUsers() {
-    return usersCollection.snapshots().map((snapshot) =>
-        snapshot.docs
-            .map((doc) => Users.fromMap(doc.data() as Map<String, dynamic>, doc.id))
-            .toList());
   }
 
+  /// Kullanıcı silme (hem Firestore hem Auth)
+  Future<String?> deleteUser(String userId) async {
+    try {
+      // Firestore'dan sil
+      await usersCollection.doc(userId).delete();
+
+      // Eğer giriş yapmış kullanıcı siliniyorsa, Auth'tan da sil
+      final currentUser = _auth.currentUser;
+      if (currentUser != null && currentUser.uid == userId) {
+        await currentUser.delete();
+      }
+
+      return null; // Başarılı
+    } on FirebaseAuthException catch (e) {
+      return "Silme hatası: ${e.message}";
+    } catch (e) {
+      return "Bilinmeyen hata: $e";
+    }
+  }
+
+  /// Tüm kullanıcılar (real-time stream)
+  Stream<List<Users>> getUsers() {
+    return usersCollection.snapshots().map(
+          (snapshot) => snapshot.docs
+          .map((doc) => Users.fromMap(
+          doc.data() as Map<String, dynamic>, doc.id))
+          .toList(),
+    );
+  }
 }

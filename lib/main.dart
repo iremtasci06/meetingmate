@@ -1,32 +1,44 @@
 import 'package:flutter/material.dart';
 import 'package:firebase_core/firebase_core.dart';
-import 'package:meetingmate/Pages/History/NotePage.dart';
-import 'package:meetingmate/Pages/Login/loginpage.dart';
-import 'package:meetingmate/all.providers.dart';
-import 'package:meetingmate/services/notes_services.dart';
-import 'package:meetingmate/settings/settings.dart';
-import 'package:meetingmate/viewmodels/note_viewmodel.dart';
-import 'package:meetingmate/viewmodels/user_viewmodel.dart';
+import 'package:meetingmate/View/Login/loginpage.dart';
+import 'package:meetingmate/View/TodayNotes/BottomBar/bottombar_image/bottombar_media.dart';
+import 'package:meetingmate/viewmodels/all.providers.dart';
+import 'package:meetingmate/viewmodels/audioviewmodel/addviewmodel.dart';
+import 'package:meetingmate/viewmodels/audioviewmodel/delete_imageviewmodel.dart';
+import 'package:meetingmate/viewmodels/audioviewmodel/speechviewmodel.dart';
+import 'package:meetingmate/viewmodels/noteviewmodel/add_chooise_note_viewmodel.dart';
+import 'package:meetingmate/viewmodels/noteviewmodel/delete_noteviewmodel.dart';
+import 'package:meetingmate/viewmodels/noteviewmodel/past_noteviewmodel.dart';
+import 'package:meetingmate/viewmodels/noteviewmodel/today_noteviewmodel.dart';
+import 'package:meetingmate/viewmodels/settingsviewmodel.dart';
+import 'package:meetingmate/viewmodels/userviewmodel/login_viewmodel.dart';
+import 'package:meetingmate/viewmodels/userviewmodel/register_viewmodel.dart';
 import 'package:provider/provider.dart';
 import 'firebase_options.dart';
-
-
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
   await Firebase.initializeApp(
     options: DefaultFirebaseOptions.currentPlatform,
   );
+
   runApp(
      MultiProvider(providers: [
-       ChangeNotifierProvider(create: (_)=>NoteService()),
-       ChangeNotifierProvider(create: (_)=>NoteViewModel()),
-       ChangeNotifierProvider(create: (_) => UserViewModel()),
-       ChangeNotifierProvider(create: (_) => PasswordVisibilityProvider()),
-       ChangeNotifierProvider(create: (_)=> CalendarViewModel()),
-       ChangeNotifierProvider<SettingsManager>(
-         create: (_) => SettingsManager(), // factory constructor hep aynı instance'ı döndürüyor
-       ),
+       ChangeNotifierProvider(create: (_) =>RegisterViewModel()),//kayıt için
+       ChangeNotifierProvider(create: (_) =>LoginViewModel()), //giriş için//silinecek
+       ChangeNotifierProvider(create: (_)=>NoteViewModel()), //not ekler ve seçilen güne ait notları getirir.
+       ChangeNotifierProvider(create: (_)=>PastNoteViewModel()), //geçmiş notları getirir
+       ChangeNotifierProvider(create: (_)=>TodayNoteViewModel()), //bugünki notları getirir
+       ChangeNotifierProvider(create: (_)=> DeleteNoteViewModel()), // notu siler
+       ChangeNotifierProvider(create: (_) => PasswordVisibilityProvider()), //küçük provider
+       ChangeNotifierProvider(create: (_)=> CalendarViewModel()),           //takvim provider
+       ChangeNotifierProvider(create: (_) => BottomBarProvider()),
+       ChangeNotifierProvider(create: (_) => MediaService()),
+       ChangeNotifierProvider(create: (_) => AudioViewModel()),
+       ChangeNotifierProvider(create: (_) => SpeechViewModel()),
+       ChangeNotifierProvider(create: (_) => DeleteImageViewModel()),
+       ChangeNotifierProvider<SettingsManager>(create: (_) => SettingsManager(),), // factory constructor hep aynı instance'ı döndürüyor),
      ],
+
        child: const MyApp(),)
       );
 }
