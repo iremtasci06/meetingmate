@@ -1,0 +1,29 @@
+import 'package:flutter/material.dart';
+import 'package:flutter_colorpicker/flutter_colorpicker.dart';
+import 'package:meetingmate/viewmodels/all.providers.dart';
+import 'package:provider/provider.dart';
+
+void PaletteAc(BuildContext context) {
+  showDialog(
+    context: context,
+    builder: (context) {
+      return AlertDialog(
+        title: const Text('Renk Seç'),
+        content: SingleChildScrollView(
+          child: BlockPicker(
+            pickerColor: Colors.orange,
+            onColorChanged: (color) {
+              context.read<BottomBarProvider>().changeTextColor(color);
+            },
+          ),
+        ),
+        actions: [
+          TextButton(
+            child: const Text('Kapat'),
+            onPressed: () => Navigator.pop(context),
+          ),
+        ],
+      );
+    },
+  );
+}

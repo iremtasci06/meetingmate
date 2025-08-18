@@ -1,7 +1,9 @@
 import 'package:flutter/material.dart';
+import 'package:meetingmate/viewmodels/settingsviewmodel.dart';
+import 'package:provider/provider.dart';
 
 class AppColors {
-  static const Color darkpurple = Color(0xFF7E1891);      // mor ton
+  static const Color darkyellow =Color(0xFFFFB200);//Color(0xFF7E1891);      // mor ton
   static const Color closepurple = Color(0xFFAA60C8); // Açık mor
   static const Color lightpurple = Color(0xFFD69ADE);  // açık lila
 
