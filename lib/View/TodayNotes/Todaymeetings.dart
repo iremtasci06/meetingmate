@@ -24,21 +24,20 @@ class _TodaymeetingsPageState extends State<TodaymeetingsPage> {
     );
   }
 
-
   @override
   Widget build(BuildContext context) {
     final settings = context.watch<SettingsManager>();
+    final isDark = settings.themeMode == ThemeMode.dark;
     final noteVM = context.watch<TodayNoteViewModel>();
     final notes = noteVM.todayNotes;
 
     return Scaffold(
-      backgroundColor: settings.theme == 'light' ? Colors.white : Colors.black,
       appBar: CustomAppBar(title: 'Today Notes'),
       body: notes.isEmpty
           ? Center(
         child: Text(
           "Bugün not yok",
-          style: TextStyle(color: AppColors.secondwhite),
+          style: TextStyle(color:  isDark ? AppColors.secondwhite : AppColors.darkyellow),
         ),
       )
           : ListView.builder(
@@ -75,22 +74,21 @@ class _TodaymeetingsPageState extends State<TodaymeetingsPage> {
             child: Padding(
               padding: const EdgeInsets.symmetric(horizontal: 8.0,vertical: 4.0),
               child: Card(
-                color: AppColors.grey0,
                 elevation: 5,
                 shape: RoundedRectangleBorder(
                   borderRadius: BorderRadius.circular(12),
                 ),
                 child: ListTile(
-                  leading: Icon(Icons.note_alt_outlined, color: Colors.white),
+                  leading: Icon(Icons.note_alt_outlined,),
                   title: Text(
                     formattedDate,
-                    style: TextStyle(color: Colors.white, fontSize: 18),
+                    style: TextStyle( fontSize: 18),
                   ),
                   subtitle: Text(
                     note.note ?? '',
-                    style: TextStyle(color: AppColors.darkpink),
+                    style: TextStyle(color: AppColors.neongreen),
                   ),
-                  trailing: Icon(Icons.arrow_forward_ios, color: Colors.white),
+                  trailing: Icon(Icons.arrow_forward_ios),
                   onTap: () {
                     Navigator.push(
                       context,

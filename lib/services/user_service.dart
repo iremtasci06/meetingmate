@@ -1,6 +1,7 @@
 import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:meetingmate/models/users_model.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 
 class UserService {
   final FirebaseAuth _auth = FirebaseAuth.instance;
@@ -39,7 +40,7 @@ class UserService {
   }
 
   /// Kullanıcı giriş (login)
-  Future<String?> loginUser(String name, String sifre) async {
+  Future<String?> loginUser(String name, String sifre,bool rememberMe) async {
     try {
       // Kullanıcı adından email bul
       final query = await usersCollection
@@ -62,7 +63,15 @@ class UserService {
         email: email,
         password: sifre,
       );
-
+      // Beni hatırla seçiliyse email ve password kaydet
+      final prefs = await SharedPreferences.getInstance();
+      if (rememberMe) {
+        await prefs.setString('username', name);
+        await prefs.setString('password', sifre);
+      } else {
+        await prefs.remove('username');
+        await prefs.remove('password');
+      }
       return null; // Başarılı
     } on FirebaseAuthException catch (e) {
       return "Giriş hatası: ${e.message}";

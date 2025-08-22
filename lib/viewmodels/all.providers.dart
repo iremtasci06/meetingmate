@@ -55,6 +55,13 @@ class BottomBarProvider extends ChangeNotifier {
     notifyListeners();
   }
 
+  Color _selectedtitleColor= AppColors.darkyellow;
+  Color get selectedtitleColor => _selectedtitleColor;
+  void changeTitleColor(Color color) {
+    _selectedtitleColor = color;
+    notifyListeners();
+  }
+
   String _selectedFont = 'Roboto';
   String get selectedFont => _selectedFont;
 

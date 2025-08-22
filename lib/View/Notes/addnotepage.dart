@@ -24,6 +24,7 @@ class _AddNotePageState extends State<AddNotePage> {
     Future.microtask(() =>
         Provider.of<NoteViewModel>(context, listen: false).fetchNotes(widget.time)
     );
+
   }
 
   @override
@@ -34,8 +35,8 @@ class _AddNotePageState extends State<AddNotePage> {
   @override
   Widget build(BuildContext context) {
     final settings = context.watch<SettingsManager>();
+    final isDark = settings.themeMode == ThemeMode.dark;
     return Scaffold(
-      backgroundColor: settings.theme == 'light' ? Colors.white : AppColors.black,
       appBar: CustomAppBar(title: 'GÖREVLER'),
       body:Padding(
         padding: const EdgeInsets.symmetric(horizontal: 20),
@@ -44,7 +45,7 @@ class _AddNotePageState extends State<AddNotePage> {
             SizedBox(height: 40,),
             GorevTextField(_newtodocontroller,context),
             SizedBox(height: 40,),
-            Text('Bugün eklediğiniz görevler',style: AppFonts.Firstfont(color: AppColors.secondwhite,fontSize: 20),textAlign: TextAlign.center,),
+            Text('Eklenen Görevler',style: AppFonts.Firstfont(color: isDark ? AppColors.secondwhite :AppColors.darkpink,fontSize: 20),textAlign: TextAlign.center,),
             SizedBox(height: 40,),
             Container(child: TodolistItemWidget()),
           ],
@@ -54,11 +55,13 @@ class _AddNotePageState extends State<AddNotePage> {
   }
 
   Widget GorevTextField(TextEditingController _newtodocontroller, BuildContext context) {
+    final settings = context.watch<SettingsManager>();
+    final isDark = settings.themeMode == ThemeMode.dark;
     final noteVM = Provider.of<NoteViewModel>(context,listen: false);
     return TextField(
       controller: _newtodocontroller,
       style: TextStyle(
-        color: AppColors.secondwhite,
+        color: isDark ? AppColors.secondwhite:Colors.black ,
         fontSize: 15,
       ),
       decoration: InputDecoration(
@@ -67,7 +70,7 @@ class _AddNotePageState extends State<AddNotePage> {
           borderSide: BorderSide(width: 5, color: AppColors.darkpink),
         ),
         labelText: 'Görev Ekle',
-        labelStyle: TextStyle(color: AppColors.secondwhite, fontSize: 20),
+        labelStyle: TextStyle(color: isDark ? AppColors.secondwhite : Colors.black,fontSize: 20),
       ),
       onSubmitted: (newTodo) async {
         if (newTodo.trim().isEmpty) return; // Boşsa kaydetme

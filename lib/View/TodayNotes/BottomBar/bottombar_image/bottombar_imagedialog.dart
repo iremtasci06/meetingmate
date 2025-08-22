@@ -7,7 +7,7 @@ void FotoorGaleri(BuildContext context,String id){
   final mediaVM= Provider.of<MediaService>(context,listen:false);
   showDialog(
       context: context,
-      builder: (context){
+      builder: (ctx){
         return AlertDialog(
           title: Text('İşlem seçiniz',style: AppFonts.Firstfont(color: Colors.white),textAlign: TextAlign.center,),
           shape: RoundedRectangleBorder(
@@ -20,6 +20,7 @@ void FotoorGaleri(BuildContext context,String id){
                 child: ElevatedButton(
                   onPressed: () {
                      mediaVM.pickFromCamera(id);
+                     Navigator.of(ctx).pop();
                   },
                   style: ElevatedButton.styleFrom(
                     padding: EdgeInsets.symmetric(vertical: 12, horizontal: 8), // Buton içi boşluk
@@ -47,6 +48,7 @@ void FotoorGaleri(BuildContext context,String id){
                 child: ElevatedButton(
                   onPressed: () {
                     mediaVM.pickFromGallery(id);
+                    Navigator.of(ctx).pop();
                   },
                   style: ElevatedButton.styleFrom(
                     padding: EdgeInsets.symmetric(vertical: 12, horizontal: 8), // Buton içi boşluk

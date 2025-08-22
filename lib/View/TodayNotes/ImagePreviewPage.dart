@@ -43,7 +43,7 @@ class ImagePreviewPage extends StatelessWidget {
                       TextButton(
                         onPressed: () {
                           // noteId parametresi ile doğru nottan sil
-                          context.read<DeleteImageViewModel>().deleteNoteById(noteId,imageUrl!);
+                          context.read<DeleteImageViewModel>().deleteNoteById(noteId, imageUrl!);
                           context.read<MediaService>().removeImage(noteId, index);
                           print("image url: $imageUrl");
                           Navigator.of(ctx).pop(); // Dialog kapat

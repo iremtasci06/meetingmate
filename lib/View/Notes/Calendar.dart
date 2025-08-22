@@ -15,8 +15,10 @@ class CalendarPage extends StatelessWidget {
     final settings = context.watch<SettingsManager>();
     final vm = context.watch<CalendarViewModel>();
 
+    // Tema durumunu burada alıyoruz
+    final isDark = Theme.of(context).brightness == Brightness.dark;
+
     return Scaffold(
-      backgroundColor: settings.theme == 'light' ? Colors.white : AppColors.black,
       appBar: CustomAppBar(title: 'Anasayfa'),
       body: SingleChildScrollView(
         child: Padding(
@@ -51,39 +53,92 @@ class CalendarPage extends StatelessWidget {
                         ),
                       );
 
-                      // Geri dönünce notları yeniden yükle
                       await vm.loadNotes();
                     },
                     calendarStyle: CalendarStyle(
-                      outsideDecoration: BoxDecoration(color: Colors.transparent),
-                      //defaultDecoration: BoxDecoration(color: Colors.transparent),
-                      markerDecoration: BoxDecoration(
-                        color: AppColors.neongreen,
-                        shape: BoxShape.circle,
+                      defaultTextStyle: TextStyle(
+                        color: isDark ? Colors.white : Colors.black,
+                        fontSize: 16,
+                      ),
+                      weekendTextStyle: TextStyle(
+                        color: isDark ? Colors.grey[400] : Colors.grey[800],
+                        fontSize: 16
                       ),
                       todayDecoration: BoxDecoration(
-                        color: AppColors.darkpink,
-                        shape: BoxShape.circle,
+                        gradient: LinearGradient(
+                          colors: isDark
+                              ? [AppColors.darkpink, AppColors.lightpurple]
+                              : [AppColors.darkpink, AppColors.lightpurple],
+                          begin: Alignment.topCenter,
+                          end: Alignment.bottomCenter,
+                        ),
+                        shape: BoxShape.rectangle,
+                        border: Border.all(
+                          color: isDark ? AppColors.darkpink : AppColors.darkpink,
+                          width: 2,
+                        ),
                       ),
                       selectedDecoration: BoxDecoration(
-                        color: AppColors.orange,
-                        shape: BoxShape.circle,
+                        gradient: LinearGradient(
+                          colors: isDark
+                              ? [AppColors.orange, AppColors.darkyellow]
+                              : [AppColors.darkyellow, AppColors.orange],
+                          begin: Alignment.topLeft,
+                          end: Alignment.bottomRight,
+                        ),
+                        shape: BoxShape.rectangle,
+                        border: Border.all(
+                          color: isDark ? AppColors.orange : AppColors.darkyellow,
+                          width: 2,
+                        ),
                       ),
-                      defaultTextStyle: TextStyle(color: Colors.white),
-                      weekendTextStyle: TextStyle(color: Colors.grey),
+                      markerDecoration: BoxDecoration(
+                        gradient: LinearGradient(
+                          colors: [AppColors.neongreen, Colors.blue],
+                          begin: Alignment.topLeft,
+                          end: Alignment.bottomRight,
+                        ),
+                        shape: BoxShape.circle,
+                        boxShadow: [
+                          BoxShadow(
+                            color: AppColors.neongreen.withOpacity(0.6),
+                            blurRadius: 8,
+                            spreadRadius: 1,
+                          ),
+                        ],
+                      ),
                     ),
                     headerStyle: HeaderStyle(
                       formatButtonVisible: false,
                       titleCentered: true,
-                      titleTextStyle: TextStyle(color: Colors.white, fontSize: 18),
-                      leftChevronIcon: Icon(Icons.arrow_back_ios, color: Colors.white),
-                      rightChevronIcon: Icon(Icons.arrow_forward_ios, color: Colors.white),
+                      titleTextStyle: TextStyle(
+                        color: isDark ? Colors.white : Colors.black,
+                        fontSize: 20,
+                        fontWeight: FontWeight.bold,
+                      ),
+                      leftChevronIcon: Icon(
+                        Icons.arrow_back_ios,
+                        color: isDark ? Colors.white : AppColors.orange,
+                        size: 18,
+                      ),
+                      rightChevronIcon: Icon(
+                        Icons.arrow_forward_ios,
+                        color: isDark ? Colors.white : AppColors.orange,
+                        size: 18,
+                      ),
                     ),
                     daysOfWeekStyle: DaysOfWeekStyle(
-                      weekdayStyle: TextStyle(color: Colors.white),
-                      weekendStyle: TextStyle(color: Colors.grey),
+                      weekdayStyle: TextStyle(
+                        color: isDark ? Colors.white : Colors.black,
+                        fontWeight: FontWeight.w600,
+                      ),
+                      weekendStyle: TextStyle(
+                        color: isDark ? Colors.grey[400] : Colors.grey[800],
+                        fontWeight: FontWeight.w600,
+                      ),
                     ),
                   ),
+
                   const SizedBox(height: 20),
                 ],
               ),

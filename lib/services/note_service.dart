@@ -153,33 +153,27 @@ class NoteServicee {
     _chooiseNotes = notesList;
   }
 
-  // Tek notu id ile siler
-  Future<void> deleteNoteById(String id) async {
+  Future<void> deleteNoteById(String noteId) async {
     if (userId == null) return;
 
     try {
-      await notesCollection.doc(id).delete();
+      final noteDocRef = notesCollection.doc(noteId);
 
-      _chooiseNotes.removeWhere((note) => note.id == id);
-    } catch (e) {
-      print('Not silinirken hata oluştu: $e');
-    }
-  }
-
-  // Tüm notları siler (dikkatli kullanın)
-  Future<void> deleteAllNotes() async {
-    if (userId == null) return;
-
-    try {
-      final snapshot = await notesCollection.get();
-
-      for (var doc in snapshot.docs) {
+      // 1️⃣ Alt koleksiyon olan 'downnote' belgesini sil
+      final downnoteSnapshot = await noteDocRef.collection('downnote').get();
+      for (var doc in downnoteSnapshot.docs) {
         await doc.reference.delete();
       }
 
-      _chooiseNotes.clear();
+      // 2️⃣ Üst note belgesini sil
+      await noteDocRef.delete();
+
+      // 3️⃣ Local listeden kaldır
+      _chooiseNotes.removeWhere((note) => note.id == noteId);
+
     } catch (e) {
       print('Not silinirken hata oluştu: $e');
     }
   }
+
 }

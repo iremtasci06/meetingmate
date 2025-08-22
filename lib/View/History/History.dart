@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
+import 'package:meetingmate/View/TodayNotes/NotePage.dart';
 import 'package:meetingmate/utils/appBar.dart';
-import 'package:meetingmate/View/History/NotePage.dart';
 import 'package:meetingmate/utils/color.dart';
 import 'package:meetingmate/viewmodels/noteviewmodel/delete_noteviewmodel.dart';
 import 'package:meetingmate/viewmodels/noteviewmodel/past_noteviewmodel.dart';
@@ -26,7 +26,6 @@ class _HistoryPageState extends State<HistoryPage> {
   Widget build(BuildContext context) {
     final settings = context.watch<SettingsManager>();
     return Scaffold(
-      backgroundColor: settings.theme == 'light' ? Colors.white : Colors.black,
       appBar: CustomAppBar(title: 'History Notes'),
       body: Consumer<PastNoteViewModel>(
         builder: (context, pastmodel, child) {
@@ -46,6 +45,7 @@ class _HistoryPageState extends State<HistoryPage> {
             itemBuilder: (context, index) {
               final note = notes[index];
               final date = note.createdAt;
+              final id = note.id;
               final formattedDate =
                   "${date.year}-${date.month.toString().padLeft(2, '0')}-${date.day.toString().padLeft(2, '0')}";
 
@@ -76,29 +76,28 @@ class _HistoryPageState extends State<HistoryPage> {
                 child: Padding(
                   padding: const EdgeInsets.all(8.0),
                   child: Card(
-                    color: AppColors.grey0,
                     elevation: 5,
                     shape: RoundedRectangleBorder(
                       borderRadius: BorderRadius.circular(12),
                     ),
                     child: ListTile(
                       leading:
-                      Icon(Icons.note_alt_outlined, color: Colors.white),
+                      Icon(Icons.note_alt_outlined,),
                       title: Text(
                         formattedDate,
-                        style: TextStyle(color: Colors.white, fontSize: 18),
+                        style: TextStyle(fontSize: 18),
                       ),
                       subtitle: Text(
                         note.note ?? '',
                         style: TextStyle(color: AppColors.neongreen),
                       ),
                       trailing:
-                      Icon(Icons.arrow_forward_ios, color: Colors.white),
+                      Icon(Icons.arrow_forward_ios,),
                       onTap: () {
                         Navigator.push(
                           context,
                           MaterialPageRoute(
-                              builder: (_) => const NotePage()),
+                              builder: (_) => RegaudioPage(id)),
                         );
                       },
                     ),

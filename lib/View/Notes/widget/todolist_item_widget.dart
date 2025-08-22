@@ -20,13 +20,10 @@ class TodolistItemWidget extends StatelessWidget {
           return Center(
             child: Text(
               "Bu tarihe ait not yok",
-              style: AppFonts.Firstfont(color: AppColors.secondwhite),
+              style: AppFonts.Firstfont(color: AppColors.darkpink),
             ),
           );
         }
-
-
-
         return ListView.builder(
           shrinkWrap: true,
           physics: NeverScrollableScrollPhysics(),
@@ -59,22 +56,21 @@ class TodolistItemWidget extends StatelessWidget {
               child: Padding(
                 padding: const EdgeInsets.symmetric(horizontal: 2, vertical: 5),
                 child: Card(
-                  color: AppColors.grey0,
                   elevation: 5,
                   shape: RoundedRectangleBorder(
                     borderRadius: BorderRadius.circular(12),
                   ),
                   child: ListTile(
-                    leading: Icon(Icons.note_alt_outlined, color: Colors.white),
+                    leading: Icon(Icons.note_alt_outlined),
                     title: Text(
                       formattedDate,
-                      style: TextStyle(color: Colors.white, fontSize: 18),
+                      style: TextStyle( fontSize: 18),
                     ),
                     subtitle: Text(
                       note ?? '',
                       style: TextStyle(color: AppColors.neongreen),
                     ),
-                    trailing: Icon(Icons.arrow_forward_ios, color: Colors.white),
+                    trailing: Icon(Icons.arrow_forward_ios),
                     onTap: () {
                       Navigator.push(
                         context,

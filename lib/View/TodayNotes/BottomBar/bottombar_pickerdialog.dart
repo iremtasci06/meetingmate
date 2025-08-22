@@ -27,3 +27,27 @@ void PaletteAc(BuildContext context) {
     },
   );
 }
+void PaletteActitle(BuildContext context) {
+  showDialog(
+    context: context,
+    builder: (context) {
+      return AlertDialog(
+        title: const Text('Başlık Rengi Seç'),
+        content: SingleChildScrollView(
+          child: BlockPicker(
+            pickerColor: Colors.orange,
+            onColorChanged: (color) {
+              context.read<BottomBarProvider>().changeTitleColor(color);
+            },
+          ),
+        ),
+        actions: [
+          TextButton(
+            child: const Text('Kapat'),
+            onPressed: () => Navigator.pop(context),
+          ),
+        ],
+      );
+    },
+  );
+}

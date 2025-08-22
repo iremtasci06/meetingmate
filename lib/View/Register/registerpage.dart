@@ -6,6 +6,7 @@ import 'package:meetingmate/viewmodels/all.providers.dart';
 import 'package:meetingmate/models/users_model.dart';
 import 'package:meetingmate/utils/color.dart';
 import 'package:meetingmate/utils/fonts.dart';
+import 'package:meetingmate/viewmodels/settingsviewmodel.dart';
 import 'package:meetingmate/viewmodels/userviewmodel/register_viewmodel.dart';
 import 'package:provider/provider.dart';
 
@@ -40,22 +41,21 @@ class _RegisterScreenState extends State<RegisterScreen> {
   Widget build(BuildContext context) {
     final userVM = Provider.of<RegisterViewModel>(context, listen: false);
     double widthscreen = MediaQuery.of(context).size.width;
-
+    double heightscreen = MediaQuery.of(context).size.height;
     return Scaffold(
-      backgroundColor: AppColors.black,
       appBar: CustomAppBar(title: 'Welcome to Register Page'),
       body: Padding(
         padding: const EdgeInsets.all(16.0),
         child: SingleChildScrollView(
           child: Center(
             child: ConstrainedBox(
-              constraints: BoxConstraints(minHeight: 700),
+              constraints: BoxConstraints(minHeight: heightscreen/1.2),
               child: Column(
                 mainAxisAlignment: MainAxisAlignment.center,
                 children: [
                   Text(
                     'Hemen Şimdi Kaydol !',
-                    style: TextStyle(color: AppColors.secondwhite, fontSize: 20),
+                    style: TextStyle(fontSize: 20,color: AppColors.darkyellow),
                   ),
                   SizedBox(height: widthscreen / 11),
                   txtfieldOlustur('Email', Icons.mail, _emailController),
@@ -118,7 +118,7 @@ class _RegisterScreenState extends State<RegisterScreen> {
                     },
                     text: "Zaten hesabın var mı? Giriş Yap",
                     textStyle: AppFonts.Firstfont(
-                      color: AppColors.secondwhite,
+                      color: AppColors.orange,
                       fontSize: 16,
                       fontWeight: FontWeight.bold,
                     ),
@@ -132,15 +132,18 @@ class _RegisterScreenState extends State<RegisterScreen> {
     );
   }
   Widget txtfieldOlustur(String hint, IconData icon, TextEditingController controller) {
+    final settings = context.watch<SettingsManager>();
     return TextField(
+      cursorColor: Colors.black,
       controller: controller,
       decoration: InputDecoration(
         hintText: hint,
         border: OutlineInputBorder(borderRadius: BorderRadius.circular(12.0)),
-        prefixIcon: Icon(icon),
+        prefixIcon: Icon(icon,color: Colors.grey.shade600,),
         filled: true,
         fillColor: Colors.grey.shade400,
       ),
+      style: TextStyle(color: Colors.black),
     );
   }
 
@@ -148,15 +151,17 @@ class _RegisterScreenState extends State<RegisterScreen> {
     return Consumer<PasswordVisibilityProvider>(
       builder: (context, visibilityProvider, child) {
         return TextField(
+          cursorColor: Colors.black,
           controller: controller,
           obscureText: visibilityProvider.isObscure,
           decoration: InputDecoration(
             hintText: hint,
             border: OutlineInputBorder(borderRadius: BorderRadius.circular(12.0)),
-            prefixIcon: Icon(icon),
+            prefixIcon: Icon(icon,color: Colors.grey.shade600,),
             suffixIcon: IconButton(
               icon: Icon(
                 visibilityProvider.isObscure ? Icons.visibility_off : Icons.visibility,
+                color: Colors.grey.shade600,
               ),
               onPressed: () {
                 visibilityProvider.toggleVisibility();
@@ -165,6 +170,7 @@ class _RegisterScreenState extends State<RegisterScreen> {
             filled: true,
             fillColor: Colors.grey.shade400,
           ),
+          style: TextStyle(color: Colors.black),
         );
       },
     );

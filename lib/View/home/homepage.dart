@@ -1,8 +1,8 @@
 import 'package:flutter/material.dart';
+import 'package:meetingmate/View/Settings/Settings.dart';
 import 'package:meetingmate/View/TodayNotes/Todaymeetings.dart';
 import 'package:meetingmate/utils/appBar.dart';
 import 'package:meetingmate/View/Notes/Calendar.dart';
-import 'package:meetingmate/View/Extend/ExtendPage.dart';
 import 'package:meetingmate/View/History/History.dart';
 import 'package:meetingmate/utils/color.dart';
 import 'package:meetingmate/viewmodels/settingsviewmodel.dart';
@@ -16,7 +16,6 @@ class AnasayfaPage extends StatelessWidget {
     final settings = context.watch<SettingsManager>();
     double widthscreen = MediaQuery.of(context).size.width;
     return Scaffold(
-      backgroundColor: settings.theme == "dark" ? Colors.black : Colors.white,
       appBar: CustomAppBar(
         title: 'MeetingMate Home',
         automaticallyImplyLeading: false,
@@ -83,7 +82,7 @@ class AnasayfaPage extends StatelessWidget {
                           Navigator.push(
                               context,
                               MaterialPageRoute(
-                                  builder: (_) => const ExtendPage()));
+                                  builder: (_) => const SettingsPage()));
                         },
                       ),
                     ],
@@ -104,31 +103,33 @@ Widget _buildHomeButton({
   required String label,
   required VoidCallback onTap,
 }) {
+  final isDark = settings.themeMode == ThemeMode.dark;
   return GestureDetector(
     onTap: onTap,
     child: Container(
       width: 140,
       height: 200,
       decoration: BoxDecoration(
-        color: settings.theme == "dark" ? Colors.grey[900] : AppColors.darkyellow,
+        color: isDark ? Colors.black : Colors.white,
         borderRadius: BorderRadius.circular(16),
+        border: Border.all(color: isDark ? Colors.black : AppColors.darkyellow,width: 2),
         boxShadow: [
           BoxShadow(
-            color: AppColors.darkyellow,
-            blurRadius: 8,
-            offset: Offset(2, 2),
+            color: isDark ? AppColors.darkyellow:Colors.grey,
+            blurRadius: 10,
+            offset: isDark ? Offset(2, 2) : Offset(0, 0),
           )
         ],
       ),
       child: Column(
         mainAxisAlignment: MainAxisAlignment.center,
         children: [
-          Icon(icon, color: AppColors.secondwhite, size: 40),
+          Icon(icon, color: isDark?  AppColors.secondwhite : AppColors.darkyellow , size: 40),
           const SizedBox(height: 12),
           Text(
             label,
             textAlign: TextAlign.center,
-            style: const TextStyle(color: Colors.white, fontSize: 14),
+            style: TextStyle(color: isDark ?  AppColors.secondwhite : AppColors.black, fontSize: 14),
           ),
         ],
       ),

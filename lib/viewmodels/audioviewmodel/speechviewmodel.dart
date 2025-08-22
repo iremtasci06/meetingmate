@@ -5,12 +5,13 @@ import 'package:speech_to_text/speech_to_text.dart' as stt;
 
 class SpeechViewModel extends ChangeNotifier {
   final stt.SpeechToText _speech = stt.SpeechToText();
-  final TextEditingController contentController = TextEditingController();
-  final TextEditingController titleController = TextEditingController();
   bool _isListening = false;
   bool get isListening => _isListening;
 
-  Future<void> listen() async {
+  // Artık controller'lar dışarıdan verilecek
+  Future<void> listen({
+    required TextEditingController contentController,
+  }) async {
     if (!_isListening) {
       bool available = await _speech.initialize(
         onStatus: (val) {
@@ -36,7 +37,7 @@ class SpeechViewModel extends ChangeNotifier {
             String newWords = val.recognizedWords;
 
             if (!newWords.startsWith(currentText)) {
-              contentController.text =  "$currentText $newWords";
+              contentController.text = "$currentText $newWords";
             } else {
               contentController.text = newWords;
             }

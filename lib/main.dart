@@ -1,7 +1,10 @@
 import 'package:flutter/material.dart';
 import 'package:firebase_core/firebase_core.dart';
+import 'package:flutter/services.dart';
 import 'package:meetingmate/View/Login/loginpage.dart';
+import 'package:meetingmate/View/Login/rememberme.dart';
 import 'package:meetingmate/View/TodayNotes/BottomBar/bottombar_image/bottombar_media.dart';
+import 'package:meetingmate/settings/modecolorsettings.dart';
 import 'package:meetingmate/viewmodels/all.providers.dart';
 import 'package:meetingmate/viewmodels/audioviewmodel/addviewmodel.dart';
 import 'package:meetingmate/viewmodels/audioviewmodel/delete_imageviewmodel.dart';
@@ -17,6 +20,12 @@ import 'package:provider/provider.dart';
 import 'firebase_options.dart';
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
+  await SystemChrome.setPreferredOrientations([
+    DeviceOrientation.portraitUp,
+    DeviceOrientation.portraitDown, // ters çevrilmiş dikey de izin verir
+  ]);
+  final settings = SettingsManager();
+  await settings.loadTheme();
   await Firebase.initializeApp(
     options: DefaultFirebaseOptions.currentPlatform,
   );
@@ -36,6 +45,7 @@ void main() async {
        ChangeNotifierProvider(create: (_) => AudioViewModel()),
        ChangeNotifierProvider(create: (_) => SpeechViewModel()),
        ChangeNotifierProvider(create: (_) => DeleteImageViewModel()),
+       ChangeNotifierProvider(create: (_) => RememberMe()),
        ChangeNotifierProvider<SettingsManager>(create: (_) => SettingsManager(),), // factory constructor hep aynı instance'ı döndürüyor),
      ],
 
@@ -49,12 +59,13 @@ class MyApp extends StatelessWidget {
   // This widget is the root of your application.
   @override
   Widget build(BuildContext context) {
-    final theme = context.watch<SettingsManager>().theme;
+    final settings = context.watch<SettingsManager>();
+
     return MaterialApp(
       debugShowCheckedModeBanner: false,
-      theme: ThemeData(
-        brightness: theme == "dark" ? Brightness.dark : Brightness.light,
-      ),
+      theme: customLightTheme,
+      darkTheme: customDarkTheme,
+      themeMode: settings.themeMode,
       home: LoginScreen(),
     );
   }

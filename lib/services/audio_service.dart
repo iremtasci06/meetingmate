@@ -26,7 +26,7 @@ class AudioService {
       for (var file in imageFiles) {
         final ref = _storage
             .ref()
-            .child('users/$userId/notes/$noteId}');
+            .child('users/$userId/notes/$noteId/${DateTime.now().millisecondsSinceEpoch}');
         await ref.putFile(file);
         final url = await ref.getDownloadURL();
         imageUrls.add(url);
@@ -88,15 +88,24 @@ class AudioService {
     );
   }
 
-  Future<void> deleteNoteById(String id,String url) async {
+  Future<void> deleteNoteById(String noteId, String url) async {
     if (userId == null) return;
+
     try {
-      await notesCollection.doc(id).update({
-        'imageUrls': FieldValue.arrayRemove([url]),
-      });
+      // Alt koleksiyondaki tek belgeyi al
+      final snapshot = await notesCollection
+          .doc(noteId)
+          .collection('downnote')
+          .get();
+
+      if (snapshot.docs.isNotEmpty) {
+        final downnoteDoc = snapshot.docs.first; // tek belgeyi al
+        await downnoteDoc.reference.update({
+          'imageUrls': FieldValue.arrayRemove([url]),
+        });
+      }
     } catch (e) {
       print('Not silinirken hata oluştu: $e');
     }
   }
-
 }

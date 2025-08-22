@@ -8,12 +8,13 @@ class LoginViewModel extends ChangeNotifier {
   Future<String?> loginUser({
     required String name,
     required String sifre,
+    required bool rememberme,
   }) async {
     if (name.trim().isEmpty || sifre.trim().isEmpty) {
       return 'Lütfen boş alan bırakmayınız';
     }
 
     // Service'den dönen mesajı direkt ilet
-    return await _userService.loginUser(name.trim(), sifre.trim());
+    return await _userService.loginUser(name.trim(), sifre.trim(),rememberme);
   }
 }
