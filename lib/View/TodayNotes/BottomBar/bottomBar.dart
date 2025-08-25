@@ -15,7 +15,7 @@ class CustomBottomBar extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     int selectedIndex = context.watch<BottomBarProvider>().selectedIndex;
-    Color select = context.watch<BottomBarProvider>().selectedtextColor;
+    Color select = context.watch<BottomBarProvider>().selectedtextColor ?? Colors.yellow;
 
     return BottomNavigationBar(
       currentIndex: selectedIndex,

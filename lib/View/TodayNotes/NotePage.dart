@@ -35,9 +35,10 @@ class _RegaudioPageState extends State<RegaudioPage> {
       vm.fetchAudioNoteById(widget.id).then((_) {
         final note = vm.audioNote;
         if (note != null) {
-          _titleController.text = note.title;
-          _contentController.text = note.notes;
-          images = note.imageUrls;
+
+            _titleController.text = note.title;
+            _contentController.text = note.notes;
+            images = note.imageUrls;
         }
       });
     });
@@ -54,15 +55,9 @@ class _RegaudioPageState extends State<RegaudioPage> {
     final isDark = settings.themeMode == ThemeMode.dark;
     final speechVM = context.watch<SpeechViewModel>();
     final selectedImages = context.watch<MediaService>().getImages(widget.id);
-    final Color selectedcolor = context
-        .watch<BottomBarProvider>()
-        .selectedtextColor;
-    final Color selectedtitlecolor = context
-        .watch<BottomBarProvider>()
-        .selectedtitleColor;
-    final String selectedfont = context
-        .watch<BottomBarProvider>()
-        .selectedFont;
+    final selectedcolor = context.watch<BottomBarProvider>().selectedtextColor;
+    final selectedtitlecolor = context.watch<BottomBarProvider>().selectedtitleColor;
+    final String selectedfont = context.watch<BottomBarProvider>().selectedFont;
     return Scaffold(
       appBar: CustomAppBar(
         title: 'MeetingMate Speech',
@@ -74,7 +69,7 @@ class _RegaudioPageState extends State<RegaudioPage> {
                 id: widget.id,
                 title: _titleController.text,
                 notes: _contentController.text,
-                imageUrls: images, // Firestore URL'leri
+                imageUrls: images,
               );
 
               final selectedImages = context.read<MediaService>().getImages(widget.id);
@@ -90,7 +85,7 @@ class _RegaudioPageState extends State<RegaudioPage> {
                   id: widget.id,
                   title: _titleController.text,
                   notes: _contentController.text,
-                  imageUrls: images, // Firestore URL'leri
+                  imageUrls: images,
                 );
 
                 final selectedImages = context.read<MediaService>().getImages(widget.id);

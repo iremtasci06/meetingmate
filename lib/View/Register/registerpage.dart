@@ -43,7 +43,7 @@ class _RegisterScreenState extends State<RegisterScreen> {
     double widthscreen = MediaQuery.of(context).size.width;
     double heightscreen = MediaQuery.of(context).size.height;
     return Scaffold(
-      appBar: CustomAppBar(title: 'Welcome to Register Page'),
+      appBar: CustomAppBar(title: 'Kayıt Ol'),
       body: Padding(
         padding: const EdgeInsets.all(16.0),
         child: SingleChildScrollView(
@@ -112,16 +112,22 @@ class _RegisterScreenState extends State<RegisterScreen> {
                     ),
                   ),
                   const SizedBox(height: 20),
-                  CustomTextButton(
-                    onPressed: () {
-                      Navigator.pop(context);
-                    },
-                    text: "Zaten hesabın var mı? Giriş Yap",
-                    textStyle: AppFonts.Firstfont(
-                      color: AppColors.orange,
-                      fontSize: 16,
-                      fontWeight: FontWeight.bold,
-                    ),
+                  Row(
+                    mainAxisAlignment: MainAxisAlignment.spaceEvenly,
+                    children: [
+                      Text('Zaten hesabın var mı?',style: TextStyle(color: Colors.grey),),
+                      CustomTextButton(
+                        onPressed: () {
+                          Navigator.pop(context);
+                        },
+                        text: " Giriş Yap",
+                        textStyle: AppFonts.Firstfont(
+                          color: AppColors.orange,
+                          fontSize: 16,
+                          fontWeight: FontWeight.bold,
+                        ),
+                      ),
+                    ],
                   ),
                 ],
               ),
@@ -134,16 +140,12 @@ class _RegisterScreenState extends State<RegisterScreen> {
   Widget txtfieldOlustur(String hint, IconData icon, TextEditingController controller) {
     final settings = context.watch<SettingsManager>();
     return TextField(
-      cursorColor: Colors.black,
       controller: controller,
       decoration: InputDecoration(
         hintText: hint,
-        border: OutlineInputBorder(borderRadius: BorderRadius.circular(12.0)),
-        prefixIcon: Icon(icon,color: Colors.grey.shade600,),
-        filled: true,
-        fillColor: Colors.grey.shade400,
+        border: OutlineInputBorder(borderRadius: BorderRadius.circular(12.0),borderSide: BorderSide(color: Colors.white,width: 2)),
+        prefixIcon: Icon(icon),
       ),
-      style: TextStyle(color: Colors.black),
     );
   }
 
@@ -151,26 +153,19 @@ class _RegisterScreenState extends State<RegisterScreen> {
     return Consumer<PasswordVisibilityProvider>(
       builder: (context, visibilityProvider, child) {
         return TextField(
-          cursorColor: Colors.black,
           controller: controller,
           obscureText: visibilityProvider.isObscure,
           decoration: InputDecoration(
             hintText: hint,
-            border: OutlineInputBorder(borderRadius: BorderRadius.circular(12.0)),
-            prefixIcon: Icon(icon,color: Colors.grey.shade600,),
+            border: OutlineInputBorder(borderRadius: BorderRadius.circular(12.0),borderSide: BorderSide(color: Colors.white,width: 2)),
+            prefixIcon: Icon(icon),
             suffixIcon: IconButton(
-              icon: Icon(
-                visibilityProvider.isObscure ? Icons.visibility_off : Icons.visibility,
-                color: Colors.grey.shade600,
-              ),
+              icon: Icon(visibilityProvider.isObscure ? Icons.visibility_off : Icons.visibility,),
               onPressed: () {
                 visibilityProvider.toggleVisibility();
               },
             ),
-            filled: true,
-            fillColor: Colors.grey.shade400,
           ),
-          style: TextStyle(color: Colors.black),
         );
       },
     );

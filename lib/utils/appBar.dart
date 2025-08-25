@@ -16,7 +16,7 @@ class CustomAppBar extends StatelessWidget implements PreferredSizeWidget {
         title,
         style: AppFonts.Firstfont(color: AppColors.secondwhite),
       ),
-      backgroundColor: AppColors.darkyellow,
+      backgroundColor: Color(0xff008000),
       elevation: 4,
       centerTitle: true,
       actions: actions,

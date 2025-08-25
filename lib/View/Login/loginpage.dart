@@ -1,4 +1,3 @@
-import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/material.dart';
 import 'package:meetingmate/View/Login/ResetPassword.dart';
 import 'package:meetingmate/View/Login/rememberme.dart';
@@ -9,10 +8,8 @@ import 'package:meetingmate/View/Register/registerpage.dart';
 import 'package:meetingmate/viewmodels/all.providers.dart';
 import 'package:meetingmate/utils/color.dart';
 import 'package:meetingmate/utils/fonts.dart';
-import 'package:meetingmate/viewmodels/settingsviewmodel.dart';
 import 'package:meetingmate/viewmodels/userviewmodel/login_viewmodel.dart';
 import 'package:provider/provider.dart';
-import 'package:shared_preferences/shared_preferences.dart';
 
 class LoginScreen extends StatefulWidget {
   const LoginScreen({super.key});
@@ -49,41 +46,78 @@ class _LoginScreenState extends State<LoginScreen> {
   @override
   Widget build(BuildContext context) {
     final userVM = Provider.of<LoginViewModel>(context,listen: false);
-    double widthscreen = MediaQuery.of(context).size.width;
+    double heightscreen = MediaQuery.of(context).size.height;
     return Scaffold(
       resizeToAvoidBottomInset: true,
-      appBar: CustomAppBar(title: 'Welcome to MeetingMate'),
-      body: Padding(
-        padding: const EdgeInsets.only(top: 56.0),
-        child: Padding(
-          padding: const EdgeInsets.all(16.0),
-          child: SingleChildScrollView(
+      appBar: CustomAppBar(title: 'MeetingMate'),
+      body: Stack(
+        children: [
+          // 📌 Arka plan resmi
+          Container(
+            decoration: const BoxDecoration(
+              image: DecorationImage(
+                image: AssetImage("assets/images/loginimage2.png"),
+                fit: BoxFit.cover,
+              ),
+            ),
+          ),
 
+          // 📌 Alta doğru siyah opaklaşma efekti
+          Container(
+            decoration: BoxDecoration(
+              gradient: LinearGradient(
+                begin: Alignment.topCenter,
+                end: Alignment.bottomCenter,
+                colors: [
+                  Colors.transparent,
+                  Colors.black.withOpacity(1), // biraz daha yoğun siyah
+                ],
+              ),
+            ),
+          ),
+
+          // 📌 İçerik
+          SafeArea(
+            child: SingleChildScrollView(
+              padding: const EdgeInsets.symmetric(horizontal: 16),
+              child: ConstrainedBox(
+                constraints: BoxConstraints(
+                  minHeight: MediaQuery.of(context).size.height, // ekran boyuna göre hizalama
+                ),
                 child: Column(
                   mainAxisAlignment: MainAxisAlignment.center,
                   children: [
-                    Text('Hoşgeldiniz',style: TextStyle(color: AppColors.darkyellow,fontSize: 20,fontWeight: FontWeight.w600),),
-                    SizedBox(height: 5,),
-                    CircleAvatar(
-                      radius: 72,
-                      backgroundColor: AppColors.darkyellow,
-                      child: CircleAvatar(
-                        backgroundImage: const AssetImage('assets/images/meeting.JPG'),
-                        radius: 70,
+                    const SizedBox(height: 10),
+                    Text(
+                      'Hoşgeldiniz',
+                      style: TextStyle(
+                        color: AppColors.darkyellow,
+                        fontSize: 22,
+                        fontWeight: FontWeight.w600,
                       ),
                     ),
-                    SizedBox(height: widthscreen / 11),
+
+                    SizedBox(height: MediaQuery.of(context).size.height * 0.05),
+
+                    // Kullanıcı adı
                     txtfieldOlustur(
-                        'Kullanıcı Adı giriniz',
-                        Icons.person, _kullaniciAdiController,
+                      'Kullanıcı Adı giriniz',
+                      Icons.person,
+                      _kullaniciAdiController,
                     ),
-                    SizedBox(height: widthscreen / 11),
+
+                    const SizedBox(height: 20),
+
+                    // Şifre
                     passwordFieldOlustur(
                       hint: 'Şifrenizi girin',
                       icon: Icons.lock,
                       controller: _sifreController,
                     ),
-                    SizedBox(height: widthscreen / 11),
+
+                    const SizedBox(height: 30),
+
+                    // Giriş Butonu
                     SizedBox(
                       width: double.infinity,
                       height: 50,
@@ -96,12 +130,14 @@ class _LoginScreenState extends State<LoginScreen> {
                           );
 
                           if (result != null) {
-                            // Hata mesajı varsa Snackbar göster
                             ScaffoldMessenger.of(context).showSnackBar(
                               SnackBar(content: Text(result)),
                             );
-                          }else{
-                            Navigator.push(context, MaterialPageRoute(builder: (_)=>AnasayfaPage()));
+                          } else {
+                            Navigator.push(
+                              context,
+                              MaterialPageRoute(builder: (_) => AnasayfaPage()),
+                            );
                             _kullaniciAdiController.clear();
                             _sifreController.clear();
                           }
@@ -110,63 +146,81 @@ class _LoginScreenState extends State<LoginScreen> {
                         backgroundColor: AppColors.orange,
                       ),
                     ),
+
+                    // Beni hatırla & Şifremi unuttum
                     CheckboxListTile(
-                      title: const Text("Beni Hatırla"),
                       value: context.watch<RememberMe>().rememberMe,
-                      onChanged: (value) {
-                        context.read<RememberMe>().toggleRememberMe(value!);
-                      },
+                      onChanged: (value) =>
+                          context.read<RememberMe>().toggleRememberMe(value!),
                       controlAffinity: ListTileControlAffinity.leading,
-                    ),
-                    CustomTextButton(
-                      onPressed: () {
-                        Navigator.push(context, MaterialPageRoute(builder: (_) => const RegisterScreen()));
-                      },
-                      text: "Hesabın yok mu? Kayıt Ol",
-                      textStyle: AppFonts.Firstfont(
-                        color: AppColors.orange,
-                        fontSize: 16,
-                        fontWeight: FontWeight.bold,
+                      title: Row(
+                        mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                        children: [
+                          const Text("Beni Hatırla"),
+                          TextButton(
+                            onPressed: () {
+                              Navigator.push(
+                                context,
+                                MaterialPageRoute(
+                                  builder: (_) => const ForgotPasswordPage(),
+                                ),
+                              );
+                            },
+                            child: const Text(
+                              "Şifremi unuttum?",
+                              style: TextStyle(color: Colors.blue),
+                            ),
+                          ),
+                        ],
                       ),
                     ),
-                    TextButton(
-                        onPressed: (){
-                          Navigator.push(
+
+                    const SizedBox(height: 10),
+
+                    // Kayıt Ol bölümü
+                    Row(
+                      mainAxisAlignment: MainAxisAlignment.center,
+                      children: [
+                        const Text(
+                          "Hesabın yok mu?",
+                          style: TextStyle(color: Colors.grey),
+                        ),
+                        CustomTextButton(
+                          onPressed: () {
+                            Navigator.push(
                               context,
                               MaterialPageRoute(
-                              builder: (context) => const ForgotPasswordPage(),
+                                builder: (_) => const RegisterScreen(),
+                              ),
+                            );
+                          },
+                          text: " Kayıt Ol",
+                          textStyle: AppFonts.Firstfont(
+                            color: AppColors.orange,
+                            fontSize: 16,
+                            fontWeight: FontWeight.bold,
                           ),
-                          );
-                        },
-                        child: Text('Şifremi Unuttum',
-                          style: TextStyle(
-                            color: Color(0xff3338A0),
-                            decoration: TextDecoration.underline, // ✨ Alt çizgi
-                            decorationColor: Color(0xff3338A0),          // Çizgi rengi (opsiyonel)
-                            decorationThickness: 2,    ),)
+                        ),
+                      ],
                     ),
                   ],
-
-
+                ),
+              ),
             ),
           ),
-        ),
+        ],
       ),
     );
   }
   Widget txtfieldOlustur(String hint, IconData icon, TextEditingController controller, {bool obscureText = false}) {
     return TextField(
-      cursorColor: Colors.black,
       controller: controller,
       obscureText: obscureText,
       decoration: InputDecoration(
         hintText: hint,
-        border: OutlineInputBorder(borderRadius: BorderRadius.circular(12.0)),
-        prefixIcon: Icon(icon,color: Colors.grey.shade600,),
-        filled: true,
-        fillColor: Colors.grey.shade400,
+        border: OutlineInputBorder(borderRadius: BorderRadius.circular(12.0),borderSide: BorderSide(color: Colors.white,width: 2)),
+        prefixIcon: Icon(icon,),
       ),
-      style: TextStyle(color: Colors.black),
     );
   }
 
@@ -174,26 +228,19 @@ class _LoginScreenState extends State<LoginScreen> {
     return Consumer<PasswordVisibilityProvider>(
       builder: (context, visibilityProvider, child) {
         return TextField(
-          cursorColor: Colors.black,
           controller: controller,
           obscureText: visibilityProvider.isObscure,
           decoration: InputDecoration(
             hintText: hint,
-            border: OutlineInputBorder(borderRadius: BorderRadius.circular(12.0)),
-            prefixIcon: Icon(icon,color: Colors.grey.shade600,),
+            border: OutlineInputBorder(borderRadius: BorderRadius.circular(12.0),borderSide: BorderSide(color: Colors.white,width: 2)),
+            prefixIcon: Icon(icon),
             suffixIcon: IconButton(
-              icon: Icon(
-                visibilityProvider.isObscure ? Icons.visibility_off : Icons.visibility,
-                color: Colors.grey.shade600,
-              ),
+              icon: Icon(visibilityProvider.isObscure ? Icons.visibility_off : Icons.visibility,),
               onPressed: () {
                 visibilityProvider.toggleVisibility();
               },
             ),
-            filled: true,
-            fillColor: Colors.grey.shade400,
           ),
-          style: TextStyle(color: Colors.black),
         );
       },
     );

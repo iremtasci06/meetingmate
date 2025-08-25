@@ -3,6 +3,7 @@ import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:firebase_storage/firebase_storage.dart';
 import 'package:meetingmate/models/audio_model.dart';
+import 'package:meetingmate/viewmodels/all.providers.dart';
 
 class AudioService {
   final FirebaseFirestore _firestore = FirebaseFirestore.instance;
@@ -14,15 +15,19 @@ class AudioService {
       .doc(userId)
       .collection('notes');
 
-  Future<AudioNote?> saveAudio(String id, AudioNote note, List<File> imageFiles) async {
+  Future<AudioNote?> saveAudio(
+      String id,
+      AudioNote note,
+      List<File> imageFiles,
+      ) async {
     final userId = FirebaseAuth.instance.currentUser?.uid;
     if (userId == null) return null;
 
     final noteId = note.id;
     List<String> imageUrls = [];
-//${DateTime.now().millisecondsSinceEpoch
+
     try {
-      // 1️⃣ Resimleri Storage'a yükle
+      // Resimleri Storage'a yükle
       for (var file in imageFiles) {
         final ref = _storage
             .ref()
@@ -31,9 +36,9 @@ class AudioService {
         final url = await ref.getDownloadURL();
         imageUrls.add(url);
       }
-      
+
       final noteMap = note.toMap()..['imageUrls'] = imageUrls;
-      //ekleme yapıyoum
+
       final docRef = notesCollection.doc(id).collection('downnote');
       final snapshot = await docRef.get();
 
@@ -46,10 +51,6 @@ class AudioService {
         await docRef.add(noteMap);
       }
 
-      // 2️⃣ Firestore'a kaydet
-      
-      //await notesCollection.doc(id).collection('downnote').add(noteMap);
-
       return AudioNote(
         id: noteId,
         title: note.title,
@@ -61,6 +62,7 @@ class AudioService {
       return null;
     }
   }
+
   Future<AudioNote?> fetchAudioNote(String noteId) async {
     final userId = FirebaseAuth.instance.currentUser?.uid;
     if (userId == null) return null;

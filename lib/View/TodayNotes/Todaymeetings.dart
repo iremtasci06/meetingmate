@@ -32,7 +32,7 @@ class _TodaymeetingsPageState extends State<TodaymeetingsPage> {
     final notes = noteVM.todayNotes;
 
     return Scaffold(
-      appBar: CustomAppBar(title: 'Today Notes'),
+      appBar: CustomAppBar(title: 'Günün Notları'),
       body: notes.isEmpty
           ? Center(
         child: Text(

@@ -1,11 +1,9 @@
 
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
-import 'package:google_fonts/google_fonts.dart';
 import 'package:meetingmate/services/note_service.dart';
 import 'package:meetingmate/utils/color.dart';
-import 'package:meetingmate/utils/fonts.dart';
-
+import 'package:shared_preferences/shared_preferences.dart';
 
 class PasswordVisibilityProvider extends ChangeNotifier {
   bool _isObscure = true;
@@ -48,25 +46,58 @@ class BottomBarProvider extends ChangeNotifier {
     notifyListeners();
   }
 
-  Color _selectedtextColor= AppColors.darkyellow;
+  Color _selectedtextColor = AppColors.darkyellow;
   Color get selectedtextColor => _selectedtextColor;
-  void changeTextColor(Color color) {
-    _selectedtextColor = color;
-    notifyListeners();
-  }
 
-  Color _selectedtitleColor= AppColors.darkyellow;
+  Color _selectedtitleColor = AppColors.darkyellow;
   Color get selectedtitleColor => _selectedtitleColor;
-  void changeTitleColor(Color color) {
-    _selectedtitleColor = color;
-    notifyListeners();
-  }
 
   String _selectedFont = 'Roboto';
   String get selectedFont => _selectedFont;
 
+  BottomBarProvider() {
+    _loadPreferences();
+  }
+
+  void changeTextColor(Color color) {
+    _selectedtextColor = color;
+    _saveColor('textColor', color);
+    notifyListeners();
+  }
+
+  void changeTitleColor(Color color) {
+    _selectedtitleColor = color;
+    _saveColor('titleColor', color);
+    notifyListeners();
+  }
+
   void changeFont(String fontName) {
     _selectedFont = fontName;
+    _saveString('font', fontName);
+    notifyListeners();
+  }
+
+  // SharedPreferences işlemleri
+  Future<void> _saveColor(String key, Color color) async {
+    final prefs = await SharedPreferences.getInstance();
+    await prefs.setInt(key, color.value);
+  }
+
+  Future<void> _saveString(String key, String value) async {
+    final prefs = await SharedPreferences.getInstance();
+    await prefs.setString(key, value);
+  }
+
+  Future<void> _loadPreferences() async {
+    final prefs = await SharedPreferences.getInstance();
+    final textColorValue = prefs.getInt('textColor');
+    final titleColorValue = prefs.getInt('titleColor');
+    final fontValue = prefs.getString('font');
+
+    if (textColorValue != null) _selectedtextColor = Color(textColorValue);
+    if (titleColorValue != null) _selectedtitleColor = Color(titleColorValue);
+    if (fontValue != null) _selectedFont = fontValue;
+
     notifyListeners();
   }
 

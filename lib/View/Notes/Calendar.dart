@@ -19,7 +19,7 @@ class CalendarPage extends StatelessWidget {
     final isDark = Theme.of(context).brightness == Brightness.dark;
 
     return Scaffold(
-      appBar: CustomAppBar(title: 'Anasayfa'),
+      appBar: CustomAppBar(title: 'Takvim'),
       body: SingleChildScrollView(
         child: Padding(
           padding: const EdgeInsets.all(16.0),

@@ -17,7 +17,7 @@ class AnasayfaPage extends StatelessWidget {
     double widthscreen = MediaQuery.of(context).size.width;
     return Scaffold(
       appBar: CustomAppBar(
-        title: 'MeetingMate Home',
+        title: 'Anasayfa',
         automaticallyImplyLeading: false,
       ),
       body: SingleChildScrollView(

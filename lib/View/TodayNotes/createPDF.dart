@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:meetingmate/models/audio_model.dart';
+import 'package:meetingmate/utils/color.dart';
 import 'package:meetingmate/viewmodels/all.providers.dart';
 import 'package:pdf/pdf.dart';
 import 'package:pdf/widgets.dart' as pw;
@@ -53,8 +54,8 @@ void createPdf(BuildContext context,note,images){
 void PDF(BuildContext context,AudioNote note, List<String> imageUrls) async {
   final font = context.read<BottomBarProvider>().selectedFont;
   final customFont = await loadFont(font);
-  final color = context.read<BottomBarProvider>().selectedtextColor;
-  final titlecolor = context.read<BottomBarProvider>().selectedtitleColor;
+  final color = context.read<BottomBarProvider>().selectedtextColor ?? AppColors.darkyellow;
+  final titlecolor = context.read<BottomBarProvider>().selectedtitleColor ?? AppColors.darkyellow;
   PdfColor toPdfColor(Color color) {
     return PdfColor.fromInt(color.value);
   }
@@ -62,6 +63,7 @@ void PDF(BuildContext context,AudioNote note, List<String> imageUrls) async {
   final List<pw.Widget> pdfImages = [];
 
   for (String url in imageUrls) {
+    print("IMAGEURLS: $imageUrls");
     final response = await http.get(Uri.parse(url));
     final bytes = response.bodyBytes;
     final image = pw.MemoryImage(bytes);
