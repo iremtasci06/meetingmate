@@ -1,12 +1,15 @@
 import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:meetingmate/models/users_model.dart';
+import 'package:meetingmate/services/note_service.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 class UserService {
   final FirebaseAuth _auth = FirebaseAuth.instance;
   final CollectionReference usersCollection =
   FirebaseFirestore.instance.collection('kullanicilar');
+
+  final NoteServicee noteServicee = NoteServicee();
 
   /// Kullanıcı ekleme (register)
   Future<String?> addUser(Users user) async {
@@ -83,6 +86,7 @@ class UserService {
   /// Kullanıcı silme (hem Firestore hem Auth)
   Future<String?> deleteUser(String userId) async {
     try {
+      await noteServicee.deleteAllNotes();
       // Firestore'dan sil
       await usersCollection.doc(userId).delete();
 

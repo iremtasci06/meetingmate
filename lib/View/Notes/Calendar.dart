@@ -1,7 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:meetingmate/View/Notes/addnotepage.dart';
+import 'package:meetingmate/View/Notes/widget/todolist_item_widget.dart';
+import 'package:meetingmate/utils/Buttons.dart';
 import 'package:meetingmate/viewmodels/all.providers.dart';
-import 'package:meetingmate/viewmodels/settingsviewmodel.dart';
+import 'package:meetingmate/viewmodels/noteviewmodel/add_chooise_note_viewmodel.dart';
 import 'package:table_calendar/table_calendar.dart';
 import 'package:meetingmate/utils/appBar.dart';
 import 'package:meetingmate/utils/color.dart';
@@ -12,139 +14,140 @@ class CalendarPage extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final settings = context.watch<SettingsManager>();
     final vm = context.watch<CalendarViewModel>();
-
-    // Tema durumunu burada alıyoruz
     final isDark = Theme.of(context).brightness == Brightness.dark;
+    final noteVM = context.watch<NoteViewModel>();
 
     return Scaffold(
-      appBar: CustomAppBar(title: 'Anasayfa'),
-      body: SingleChildScrollView(
-        child: Padding(
+      appBar: CustomAppBar(title: 'Takvim'),
+      body:  Padding(
           padding: const EdgeInsets.all(16.0),
           child: Center(
             child: ConstrainedBox(
               constraints: BoxConstraints(minHeight: 600),
               child: Column(
-                children: [
-                  TableCalendar(
-                    firstDay: DateTime.utc(2020, 1, 1),
-                    lastDay: DateTime.utc(2030, 12, 31),
-                    focusedDay: vm.focusedDay,
-                    selectedDayPredicate: (day) => isSameDay(vm.selectedDay, day),
-                    eventLoader: (day) {
-                      final d = DateTime(day.year, day.month, day.day);
-                      return vm.notes[d] != null ? [vm.notes[d]!] : [];
-                    },
-                    onDaySelected: (selectedDay, focusedDay) async {
-                      vm.selectDay(selectedDay, focusedDay);
-
-                      await Navigator.push(
-                        context,
-                        MaterialPageRoute(
-                          builder: (_) => AddNotePage(
-                            time: DateTime(
-                              selectedDay.year,
-                              selectedDay.month,
-                              selectedDay.day,
+                  children: [
+                       TableCalendar(
+                            firstDay: DateTime.utc(2020, 1, 1),
+                            lastDay: DateTime.utc(2030, 12, 31),
+                            focusedDay: vm.focusedDay,
+                            selectedDayPredicate: (day) => isSameDay(vm.selectedDay, day),
+                            eventLoader: (day) {
+                              final d = DateTime(day.year, day.month, day.day);
+                              return vm.notes[d] != null ? [vm.notes[d]] : [];
+                            },
+                            onDaySelected: (selectedDay, focusedDay) {
+                              vm.selectDay(selectedDay, focusedDay);
+                              noteVM.fetchNotes(selectedDay); // seçilen günü bildir
+                            },
+                            calendarStyle: CalendarStyle(
+                              defaultTextStyle: TextStyle(
+                                color: isDark ? Colors.white : Colors.black,
+                                fontSize: 16,
+                              ),
+                              weekendTextStyle: TextStyle(
+                                  color: isDark ? Colors.grey[400] : Colors.grey[800],
+                                  fontSize: 16
+                              ),
+                              todayDecoration: BoxDecoration(
+                                gradient: LinearGradient(
+                                  colors: isDark
+                                      ? [AppColors.darkpink, AppColors.lightpurple]
+                                      : [AppColors.darkpink, AppColors.lightpurple],
+                                  begin: Alignment.topCenter,
+                                  end: Alignment.bottomCenter,
+                                ),
+                                shape: BoxShape.circle,
+                                border: Border.all(
+                                  color: AppColors.darkpink,
+                                  width: 2,
+                                ),
+                              ),
+                              selectedDecoration: BoxDecoration(
+                                gradient: LinearGradient(
+                                  colors: isDark
+                                      ? [AppColors.orange, AppColors.darkyellow]
+                                      : [AppColors.darkyellow, AppColors.orange],
+                                  begin: Alignment.topLeft,
+                                  end: Alignment.bottomRight,
+                                ),
+                                shape: BoxShape.circle,
+                                border: Border.all(
+                                  color: isDark ? AppColors.orange : AppColors.darkyellow,
+                                  width: 2,
+                                ),
+                              ),
+                              markerDecoration: BoxDecoration(
+                                gradient: LinearGradient(
+                                  colors: [AppColors.neongreen, Colors.blue],
+                                  begin: Alignment.topLeft,
+                                  end: Alignment.bottomRight,
+                                ),
+                                shape: BoxShape.circle,
+                                boxShadow: [
+                                  BoxShadow(
+                                    color: AppColors.neongreen.withOpacity(0.6),
+                                    blurRadius: 8,
+                                    spreadRadius: 1,
+                                  ),
+                                ],
+                              ),
+                            ),
+                            headerStyle: HeaderStyle(
+                              formatButtonVisible: false,
+                              titleCentered: true,
+                              titleTextStyle: TextStyle(
+                                color: isDark ? Colors.white : Colors.black,
+                                fontSize: 20,
+                                fontWeight: FontWeight.bold,
+                              ),
+                              leftChevronIcon: Icon(
+                                Icons.arrow_back_ios,
+                                color: isDark ? Colors.white : AppColors.orange,
+                                size: 18,
+                              ),
+                              rightChevronIcon: Icon(
+                                Icons.arrow_forward_ios,
+                                color: isDark ? Colors.white : AppColors.orange,
+                                size: 18,
+                              ),
+                            ),
+                            daysOfWeekStyle: DaysOfWeekStyle(
+                              weekdayStyle: TextStyle(
+                                color: isDark ? Colors.white : Colors.black,
+                                fontWeight: FontWeight.w600,
+                              ),
+                              weekendStyle: TextStyle(
+                                color: isDark ? Colors.grey[400] : Colors.grey[800],
+                                fontWeight: FontWeight.w600,
+                              ),
                             ),
                           ),
-                        ),
-                      );
-
-                      await vm.loadNotes();
-                    },
-                    calendarStyle: CalendarStyle(
-                      defaultTextStyle: TextStyle(
-                        color: isDark ? Colors.white : Colors.black,
-                        fontSize: 16,
-                      ),
-                      weekendTextStyle: TextStyle(
-                        color: isDark ? Colors.grey[400] : Colors.grey[800],
-                        fontSize: 16
-                      ),
-                      todayDecoration: BoxDecoration(
-                        gradient: LinearGradient(
-                          colors: isDark
-                              ? [AppColors.darkpink, AppColors.lightpurple]
-                              : [AppColors.darkpink, AppColors.lightpurple],
-                          begin: Alignment.topCenter,
-                          end: Alignment.bottomCenter,
-                        ),
-                        shape: BoxShape.rectangle,
-                        border: Border.all(
-                          color: isDark ? AppColors.darkpink : AppColors.darkpink,
-                          width: 2,
-                        ),
-                      ),
-                      selectedDecoration: BoxDecoration(
-                        gradient: LinearGradient(
-                          colors: isDark
-                              ? [AppColors.orange, AppColors.darkyellow]
-                              : [AppColors.darkyellow, AppColors.orange],
-                          begin: Alignment.topLeft,
-                          end: Alignment.bottomRight,
-                        ),
-                        shape: BoxShape.rectangle,
-                        border: Border.all(
-                          color: isDark ? AppColors.orange : AppColors.darkyellow,
-                          width: 2,
-                        ),
-                      ),
-                      markerDecoration: BoxDecoration(
-                        gradient: LinearGradient(
-                          colors: [AppColors.neongreen, Colors.blue],
-                          begin: Alignment.topLeft,
-                          end: Alignment.bottomRight,
-                        ),
-                        shape: BoxShape.circle,
-                        boxShadow: [
-                          BoxShadow(
-                            color: AppColors.neongreen.withOpacity(0.6),
-                            blurRadius: 8,
-                            spreadRadius: 1,
-                          ),
-                        ],
-                      ),
-                    ),
-                    headerStyle: HeaderStyle(
-                      formatButtonVisible: false,
-                      titleCentered: true,
-                      titleTextStyle: TextStyle(
-                        color: isDark ? Colors.white : Colors.black,
-                        fontSize: 20,
-                        fontWeight: FontWeight.bold,
-                      ),
-                      leftChevronIcon: Icon(
-                        Icons.arrow_back_ios,
-                        color: isDark ? Colors.white : AppColors.orange,
-                        size: 18,
-                      ),
-                      rightChevronIcon: Icon(
-                        Icons.arrow_forward_ios,
-                        color: isDark ? Colors.white : AppColors.orange,
-                        size: 18,
-                      ),
-                    ),
-                    daysOfWeekStyle: DaysOfWeekStyle(
-                      weekdayStyle: TextStyle(
-                        color: isDark ? Colors.white : Colors.black,
-                        fontWeight: FontWeight.w600,
-                      ),
-                      weekendStyle: TextStyle(
-                        color: isDark ? Colors.grey[400] : Colors.grey[800],
-                        fontWeight: FontWeight.w600,
-                      ),
-                    ),
-                  ),
-
-                  const SizedBox(height: 20),
-                ],
+                    SizedBox(height: 5,),
+                    Expanded(child: Scrollbar(
+                      thumbVisibility: true, // çubuğu her zaman görünür yapmak için
+                      child: TodolistItemWidget(),
+                    ),), // ListView.builder zaten scrollable
+                  ],
+                ),
               ),
             ),
           ),
-        ),
+      floatingActionButton: FloatingActionButton(
+        onPressed: () {
+          Navigator.push(
+            context,
+            MaterialPageRoute(
+              builder: (_) => AddNotePage(time: vm.selectedDay ?? DateTime.now()),
+            ),
+          ).then((_) {
+            vm.loadNotes(); // sayfa döndüğünde notları yenile
+          });
+        },
+        backgroundColor: AppColors.mor3,
+        child: Icon(Icons.add),
+        tooltip: "Görev Ekle",
+        shape: CircleBorder(),
       ),
     );
   }

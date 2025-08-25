@@ -14,4 +14,8 @@ class PastNoteViewModel extends ChangeNotifier{
     _pastNotes= _noteService.pastNotes;
     notifyListeners();
   }
+  Future<void> clearNotes() async{
+    _pastNotes = [];
+    notifyListeners();
+  }
 }

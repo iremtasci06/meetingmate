@@ -30,6 +30,8 @@ environment:
 dependencies:
   flutter:
     sdk: flutter
+  flutter_localizations:
+    sdk: flutter
   google_fonts: ^5.0.0
   table_calendar: ^3.0.9
   flutter_sound: ^9.2.13
@@ -52,6 +54,10 @@ dependencies:
   printing: 5.14.2
   firebase_storage: ^13.0.0
   shared_preferences: ^2.5.3
+  intl: ^0.19.0
+  flutter_image_compress: ^2.4.0
+  flutter_phoenix: ^1.1.1
+
 
 
 dev_dependencies:
@@ -81,11 +87,13 @@ flutter:
   # To add assets to your application, add an assets section, like this:
   assets:
    - assets/images/meeting.JPG
+   - assets/images/loginimage2.png
    - assets/fonts/Roboto.ttf
    - assets/fonts/OpenSans.ttf
    - assets/fonts/Oswald.ttf
    - assets/fonts/Montserrat.ttf
    - assets/fonts/Merriweather.ttf
+   - assets/gif/background.gif
 
   #   - images/a_dot_ham.jpeg
 

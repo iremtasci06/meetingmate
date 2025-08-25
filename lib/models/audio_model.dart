@@ -1,10 +1,11 @@
 import 'package:cloud_firestore/cloud_firestore.dart';
+import 'package:flutter/material.dart';
 
 class AudioNote {
   final String id;
   final String title;
   final String notes;
-  final List<String> imageUrls; // Firebase Storage URL'leri burada saklanacak
+  final List<String> imageUrls;
 
   AudioNote({
     required this.id,

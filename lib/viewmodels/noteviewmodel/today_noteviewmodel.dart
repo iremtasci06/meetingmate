@@ -12,4 +12,8 @@ class TodayNoteViewModel extends ChangeNotifier{
     _todayNotes = _noteServicee.todayNotes;
     notifyListeners();
   }
+  Future<void> clearNotes() async{
+    _todayNotes = [];
+    notifyListeners();
+  }
 }

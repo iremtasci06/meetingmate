@@ -20,4 +20,8 @@ class NoteViewModel extends ChangeNotifier{
     _chooiseNotes = _noteService.chooiseNotes;
     notifyListeners();
   }
+  Future<void> clearNotes() async{
+     _chooiseNotes = [];
+    notifyListeners();
+  }
 }

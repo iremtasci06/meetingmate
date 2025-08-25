@@ -1,10 +1,10 @@
 import 'package:flutter/material.dart';
-import 'package:meetingmate/View/TodayNotes/BottomBar/bottombar_image/bottombar_media.dart';
 import 'package:meetingmate/utils/fonts.dart';
+import 'package:meetingmate/viewmodels/mediaviewmodel.dart';
 import 'package:provider/provider.dart';
 
 void FotoorGaleri(BuildContext context,String id){
-  final mediaVM= Provider.of<MediaService>(context,listen:false);
+  final mediaVM= Provider.of<MediaViewModel>(context,listen:false);
   showDialog(
       context: context,
       builder: (ctx){
@@ -19,8 +19,8 @@ void FotoorGaleri(BuildContext context,String id){
               Expanded(
                 child: ElevatedButton(
                   onPressed: () {
-                     mediaVM.pickFromCamera(id);
-                     Navigator.of(ctx).pop();
+                    mediaVM.pickFromCamera(id);
+                    Navigator.of(ctx).pop();
                   },
                   style: ElevatedButton.styleFrom(
                     padding: EdgeInsets.symmetric(vertical: 12, horizontal: 8), // Buton içi boşluk

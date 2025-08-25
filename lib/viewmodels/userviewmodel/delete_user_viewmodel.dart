@@ -7,5 +7,4 @@ class DeleteViewModel extends ChangeNotifier{
   Future<void> deleteUser(String userId) async{
     await _userService.deleteUser(userId);
   }
-
 }

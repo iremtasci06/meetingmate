@@ -3,8 +3,11 @@ import 'package:flutter/material.dart';
 import 'package:meetingmate/View/TodayNotes/NotePage.dart';
 import 'package:meetingmate/utils/color.dart';
 import 'package:meetingmate/utils/fonts.dart';
+import 'package:meetingmate/utils/infocard.dart';
+import 'package:meetingmate/viewmodels/all.providers.dart';
 import 'package:meetingmate/viewmodels/noteviewmodel/add_chooise_note_viewmodel.dart';
 import 'package:meetingmate/viewmodels/noteviewmodel/delete_noteviewmodel.dart';
+import 'package:meetingmate/viewmodels/settingsviewmodel.dart';
 import 'package:provider/provider.dart';
 
 class TodolistItemWidget extends StatelessWidget {
@@ -12,21 +15,22 @@ class TodolistItemWidget extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final vm = context.watch<CalendarViewModel>();
+    final nvm = context.watch<NoteViewModel>();
+    final settings = context.watch<SettingsManager>();
+    final isDark = settings.themeMode == ThemeMode.dark;
     return Consumer<NoteViewModel>(
       builder: (context, noteservice, child) {
         final noteList = noteservice.chooiseNotes;
         print("notlar : $noteList");
         if (noteList.isEmpty) {
           return Center(
-            child: Text(
-              "Bu tarihe ait not yok",
-              style: AppFonts.Firstfont(color: AppColors.darkpink),
-            ),
+            child:buildInfoMessage('Bu tarihe ait not yok', isDark)
           );
         }
         return ListView.builder(
           shrinkWrap: true,
-          physics: NeverScrollableScrollPhysics(),
+          physics: AlwaysScrollableScrollPhysics(),
           itemCount: noteList.length,
           itemBuilder: (context, index) {
             final date = noteList[index].createdAt;
@@ -48,9 +52,11 @@ class TodolistItemWidget extends StatelessWidget {
 
               onDismissed: (direction) async {
                 await context.read<DeleteNoteViewModel>().deleteNoteById(noteList[index].id);
+                nvm.chooiseNotes.remove(noteList[index]);
                 ScaffoldMessenger.of(context).showSnackBar(
                   SnackBar(content: Text("Not silindi")),
                 );
+                vm.loadNotes();
               },
 
               child: Padding(
@@ -58,10 +64,10 @@ class TodolistItemWidget extends StatelessWidget {
                 child: Card(
                   elevation: 5,
                   shape: RoundedRectangleBorder(
-                    borderRadius: BorderRadius.circular(12),
+                    borderRadius: BorderRadius.circular(16),
                   ),
                   child: ListTile(
-                    leading: Icon(Icons.note_alt_outlined),
+                    leading: Icon(Icons.note_alt_outlined,color: AppColors.mor1,),
                     title: Text(
                       formattedDate,
                       style: TextStyle( fontSize: 18),
@@ -70,7 +76,7 @@ class TodolistItemWidget extends StatelessWidget {
                       note ?? '',
                       style: TextStyle(color: AppColors.neongreen),
                     ),
-                    trailing: Icon(Icons.arrow_forward_ios),
+                    trailing: Icon(Icons.arrow_forward_ios,color: AppColors.darkyellow,),
                     onTap: () {
                       Navigator.push(
                         context,

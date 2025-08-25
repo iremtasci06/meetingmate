@@ -175,5 +175,33 @@ class NoteServicee {
       print('Not silinirken hata oluştu: $e');
     }
   }
+  Future<void> deleteAllNotes() async {
+    if (userId == null) return;
+
+    try {
+      // Firestore'daki tüm notları getir
+      final snapshot = await notesCollection.get();
+
+      for (var noteDoc in snapshot.docs) {
+        // Alt koleksiyonları (downnote) sil
+        final downnoteSnapshot = await noteDoc.reference.collection('downnote').get();
+        for (var downnote in downnoteSnapshot.docs) {
+          await downnote.reference.delete();
+        }
+
+        // Üst notu sil
+        await noteDoc.reference.delete();
+      }
+
+      // Local listeleri temizle
+      _todayNotes.clear();
+      _chooiseNotes.clear();
+      _pastNotes.clear();
+
+      print('Tüm notlar başarıyla silindi.');
+    } catch (e) {
+      print('Tüm notlar silinirken hata oluştu: $e');
+    }
+  }
 
 }

@@ -18,4 +18,9 @@ class AppColors {
   static const Color grey0 = Color(0xFF57564F);
   static const Color grey1= Color(0xFF7A7A73);
   static const Color grey2 = Color(0xFFDDDAD0);
+
+  static const Color mor1 = Color(0xffe699ff);
+  static const Color mor2 = Color(0xffd24dff);
+  static const Color mor3 = Color(0xFFbf00ff);
+  static const Color mor5 = Color(0xff600080);
 }

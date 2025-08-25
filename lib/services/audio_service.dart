@@ -8,32 +8,42 @@ class AudioService {
   final FirebaseFirestore _firestore = FirebaseFirestore.instance;
   final FirebaseStorage _storage = FirebaseStorage.instance;
   final String? userId = FirebaseAuth.instance.currentUser?.uid;
-
   CollectionReference get notesCollection => _firestore
       .collection('kullanicilar')
       .doc(userId)
       .collection('notes');
 
-  Future<AudioNote?> saveAudio(String id, AudioNote note, List<File> imageFiles) async {
+  Future<AudioNote?> saveAudio(
+      String id,
+      AudioNote note,
+      List<File> imageFiles,
+      ) async {
     final userId = FirebaseAuth.instance.currentUser?.uid;
     if (userId == null) return null;
 
     final noteId = note.id;
-    List<String> imageUrls = [];
-//${DateTime.now().millisecondsSinceEpoch
+
     try {
-      // 1️⃣ Resimleri Storage'a yükle
+      List<String> oldUrls=[];
+      List<String> newUrls = [];
+      // 1) Eski resimleri al
+       oldUrls = note.imageUrls ?? [];
+
+      // 2) Yeni resimleri upload et
       for (var file in imageFiles) {
         final ref = _storage
             .ref()
             .child('users/$userId/notes/$noteId/${DateTime.now().millisecondsSinceEpoch}');
         await ref.putFile(file);
         final url = await ref.getDownloadURL();
-        imageUrls.add(url);
+        newUrls.add(url);
       }
-      
-      final noteMap = note.toMap()..['imageUrls'] = imageUrls;
-      //ekleme yapıyoum
+
+      // 3) Eski + yeni resimleri birleştir
+      final allUrls = [...oldUrls, ...newUrls];
+
+      final noteMap = note.toMap()..['imageUrls'] = allUrls;
+
       final docRef = notesCollection.doc(id).collection('downnote');
       final snapshot = await docRef.get();
 
@@ -46,21 +56,18 @@ class AudioService {
         await docRef.add(noteMap);
       }
 
-      // 2️⃣ Firestore'a kaydet
-      
-      //await notesCollection.doc(id).collection('downnote').add(noteMap);
-
       return AudioNote(
         id: noteId,
         title: note.title,
         notes: note.notes,
-        imageUrls: imageUrls,
+        imageUrls: allUrls,
       );
     } catch (e) {
       print('Error saving audio: $e');
       return null;
     }
   }
+
   Future<AudioNote?> fetchAudioNote(String noteId) async {
     final userId = FirebaseAuth.instance.currentUser?.uid;
     if (userId == null) return null;

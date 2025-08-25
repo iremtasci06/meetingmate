@@ -5,6 +5,7 @@ import 'package:meetingmate/utils/appBar.dart';
 import 'package:meetingmate/View/Notes/Calendar.dart';
 import 'package:meetingmate/View/History/History.dart';
 import 'package:meetingmate/utils/color.dart';
+import 'package:meetingmate/utils/infocard.dart';
 import 'package:meetingmate/viewmodels/settingsviewmodel.dart';
 import 'package:provider/provider.dart';
 
@@ -14,10 +15,11 @@ class AnasayfaPage extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final settings = context.watch<SettingsManager>();
+    final isDark = settings.themeMode == ThemeMode.dark;
     double widthscreen = MediaQuery.of(context).size.width;
     return Scaffold(
       appBar: CustomAppBar(
-        title: 'MeetingMate Home',
+        title: 'Anasayfa',
         automaticallyImplyLeading: false,
       ),
       body: SingleChildScrollView(
@@ -31,6 +33,7 @@ class AnasayfaPage extends StatelessWidget {
               child: Column(
                 mainAxisAlignment: MainAxisAlignment.center,
                 children: [
+                  buildInfoMessage("Buradaki butonlardan istediğin özelliğe hızlıca ulaşabilirsin.", isDark),
                   SizedBox(height: widthscreen / 11),
                   Row(
                     mainAxisAlignment: MainAxisAlignment.spaceEvenly,
@@ -109,18 +112,32 @@ Widget _buildHomeButton({
     child: Container(
       width: 140,
       height: 200,
-      decoration: BoxDecoration(
-        color: isDark ? Colors.black : Colors.white,
-        borderRadius: BorderRadius.circular(16),
-        border: Border.all(color: isDark ? Colors.black : AppColors.darkyellow,width: 2),
-        boxShadow: [
-          BoxShadow(
-            color: isDark ? AppColors.darkyellow:Colors.grey,
-            blurRadius: 10,
-            offset: isDark ? Offset(2, 2) : Offset(0, 0),
+        decoration: BoxDecoration(
+          gradient: isDark
+              ? LinearGradient(
+            colors: [Colors.black, Colors.grey.shade800],
+            begin: Alignment.topLeft,
+            end: Alignment.bottomRight,
           )
-        ],
-      ),
+              : LinearGradient(
+            colors: [Colors.white, Colors.white], // tek renk görünmesi için
+            begin: Alignment.topLeft,
+            end: Alignment.bottomRight,
+          ),
+          borderRadius: BorderRadius.circular(16),
+          border: Border.all(
+            color: isDark ? Colors.grey.shade800: AppColors.darkyellow,
+            width: 2,
+          ),
+          boxShadow: [
+            BoxShadow(
+              color: isDark ? AppColors.mor1 : Colors.grey,
+              blurRadius: 10,
+              offset: isDark ? const Offset(2, 2) : const Offset(0, 0),
+            )
+          ],
+        ),
+
       child: Column(
         mainAxisAlignment: MainAxisAlignment.center,
         children: [
@@ -136,4 +153,3 @@ Widget _buildHomeButton({
     ),
   );
 }
-
