@@ -1,5 +1,6 @@
 import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:firebase_auth/firebase_auth.dart';
+import 'package:firebase_storage/firebase_storage.dart';
 import 'package:meetingmate/models/notes_model.dart';
 
 class NoteServicee {
@@ -163,6 +164,12 @@ class NoteServicee {
       final downnoteSnapshot = await noteDocRef.collection('downnote').get();
       for (var doc in downnoteSnapshot.docs) {
         await doc.reference.delete();
+      }
+
+      final folderRef = FirebaseStorage.instance.ref().child("users/$userId/notes/$noteId");
+      final files = await folderRef.listAll();
+      for (var item in files.items) {
+        await item.delete();
       }
 
       // 2️⃣ Üst note belgesini sil

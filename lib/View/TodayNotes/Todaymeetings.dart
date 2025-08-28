@@ -74,8 +74,8 @@ class _TodaymeetingsPageState extends State<TodaymeetingsPage> {
                 ScaffoldMessenger.of(context).showSnackBar(
                   SnackBar(content: Text("Not silindi")),
                 );
-                nvm.chooiseNotes.removeAt(index);
-                noteVM.todayNotes.removeAt(index);
+                nvm.chooiseNotes.remove(note);
+                noteVM.todayNotes.remove(note);
                 cvm.loadNotes();
               },
               child: Padding(

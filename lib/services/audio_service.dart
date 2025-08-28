@@ -24,10 +24,16 @@ class AudioService {
     final noteId = note.id;
 
     try {
-      List<String> oldUrls=[];
       List<String> newUrls = [];
       // 1) Eski resimleri al
-       oldUrls = note.imageUrls ?? [];
+      final docRef = notesCollection.doc(id).collection('downnote');
+      final snapshot = await docRef.get();
+
+      List<String> oldUrls = [];
+      if (snapshot.docs.isNotEmpty) {
+        final data = snapshot.docs.first.data();
+        oldUrls = List<String>.from(data['imageUrls'] ?? []);
+      }
 
       // 2) Yeni resimleri upload et
       for (var file in imageFiles) {
@@ -44,8 +50,6 @@ class AudioService {
 
       final noteMap = note.toMap()..['imageUrls'] = allUrls;
 
-      final docRef = notesCollection.doc(id).collection('downnote');
-      final snapshot = await docRef.get();
 
       if (snapshot.docs.isNotEmpty) {
         // Güncelle
@@ -111,6 +115,8 @@ class AudioService {
           'imageUrls': FieldValue.arrayRemove([url]),
         });
       }
+      final ref = FirebaseStorage.instance.refFromURL(url);
+      await ref.delete();
     } catch (e) {
       print('Not silinirken hata oluştu: $e');
     }

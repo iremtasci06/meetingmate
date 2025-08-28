@@ -86,7 +86,6 @@ class _HistoryPageState extends State<HistoryPage> {
         builder: (context, pastModel, fvm,cvm, child) {
           final filteredNotes =
           filterNotes(pastModel.pastNotes, fvm.selectedFilter);
-
           if (filteredNotes.isEmpty) {
             return Padding(
               padding: const EdgeInsets.all(16.0),
@@ -118,8 +117,8 @@ class _HistoryPageState extends State<HistoryPage> {
                   ScaffoldMessenger.of(context).showSnackBar(
                     SnackBar(content: Text("Not silindi")),
                   );
-                  pastModel.pastNotes.removeAt(index);
-                  filteredNotes.removeAt(index);
+                  pastModel.pastNotes.remove(note);
+                  filteredNotes.remove(note);
                   cvm.loadNotes();
                 },
                 child: Padding(

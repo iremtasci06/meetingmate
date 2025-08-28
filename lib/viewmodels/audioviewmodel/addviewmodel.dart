@@ -6,7 +6,7 @@ import 'package:meetingmate/services/audio_service.dart';
 class AudioViewModel extends ChangeNotifier {
   final AudioService _audioService = AudioService();
 
-  Future<String?> saveAudio(String id,AudioNote note, List<File> imageFiles) async {
+  Future<String?> saveAudio(BuildContext context,String id,AudioNote note, List<File> imageFiles) async {
     if (note.title.trim().isEmpty || note.notes.trim().isEmpty) {
       return 'Lütfen boş alanları doldurunuz';
     }

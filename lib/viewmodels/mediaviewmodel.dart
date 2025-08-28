@@ -62,7 +62,9 @@ class MediaViewModel extends ChangeNotifier {
   final Map<String, List<String>> _noteUrls = {};
 
   List<File> getImages(String noteId) => _noteImages[noteId] ?? [];
-  List<String> getUrls(String noteId) => _noteUrls[noteId] ?? [];
+  List<String> getUrls(String noteId) {
+    return _noteUrls[noteId] ?? [];
+  }
 
   List<dynamic> getAllImages(String noteId) {
     return [...getImages(noteId), ...getUrls(noteId)];
@@ -88,6 +90,10 @@ class MediaViewModel extends ChangeNotifier {
 
   void removeImage(String noteId, int index) {
     _noteImages[noteId]?.removeAt(index);
+    notifyListeners();
+  }
+  void removeAll(String noteId){
+    _noteImages.clear();
     notifyListeners();
   }
 
