@@ -1,6 +1,10 @@
+import 'dart:io';
+
 import 'package:flutter/material.dart';
 import 'package:meetingmate/models/audio_model.dart';
 import 'package:meetingmate/services/audio_service.dart';
+import 'package:meetingmate/viewmodels/mediaviewmodel.dart';
+import 'package:provider/provider.dart';
 import 'package:speech_to_text/speech_to_text.dart' as stt;
 
 class SpeechViewModel extends ChangeNotifier {
@@ -55,6 +59,7 @@ class SpeechViewModel extends ChangeNotifier {
       _speech.stop();
     }
   }
+
   final AudioService _audioNoteService = AudioService();
 
   AudioNote? _audioNote;
@@ -79,6 +84,26 @@ class SpeechViewModel extends ChangeNotifier {
       _error = e.toString();
     } finally {
       _isLoading = false;
+      notifyListeners();
+    }
+  }
+
+
+  Future<void> saveAudioNote(
+      BuildContext context,
+      String id,
+      AudioNote note,
+      List<File> mediaImages,
+      ) async {
+    final savedNote = await _audioNoteService.saveAudio(id, note, mediaImages);
+
+    if (savedNote != null) {
+      // URL’leri MediaViewModel’e bas
+      context.read<MediaViewModel>().setUrls(id, savedNote.imageUrls);
+
+      // File listesini temizle
+      context.read<MediaViewModel>().removeAll(id);
+
       notifyListeners();
     }
   }

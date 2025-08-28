@@ -8,7 +8,7 @@ Widget buildInfoMessage(String message, bool isDark) {
     decoration: BoxDecoration(
       gradient: LinearGradient(
         colors: isDark
-            ? [Colors.grey.shade900, Colors.grey.shade800]
+            ? [Colors.grey.shade900,Colors.grey.shade600]
             : [ Colors.white,AppColors.darkyellow.withOpacity(0.9)],
         begin: Alignment.centerLeft,
         end: Alignment.centerRight,
@@ -24,14 +24,14 @@ Widget buildInfoMessage(String message, bool isDark) {
     ),
     child: Row(
       children: [
-        Icon(Icons.info_outline, color: isDark ? AppColors.mor2 : AppColors.black, size: 28),
+        Icon(Icons.info_outline, color: isDark ? AppColors.mor1: AppColors.black, size: 28),
         const SizedBox(width: 12),
         Expanded(
           child: Text(
             message,
             style: TextStyle(
-              fontSize: 14,
-              fontWeight: FontWeight.w500,
+              fontSize: 16,
+              fontWeight: FontWeight.w400,
               color: isDark ? AppColors.secondwhite : AppColors.black,
             ),
           ),

@@ -14,7 +14,7 @@ import 'package:meetingmate/viewmodels/audioviewmodel/speechviewmodel.dart';
 import 'package:meetingmate/viewmodels/mediaviewmodel.dart';
 import 'package:meetingmate/viewmodels/settingsviewmodel.dart';
 import 'package:provider/provider.dart';
-
+// mvm.removeAll(widget.id);
 class RegaudioPage extends StatefulWidget {
   final String id;
   const RegaudioPage(this.id,{super.key});
@@ -68,7 +68,7 @@ class _RegaudioPageState extends State<RegaudioPage> {
         actions: [
           IconButton(
             icon: Icon(Icons.save,color: AppColors.secondwhite,),
-            onPressed: () {
+            onPressed: () async{
               final note = AudioNote(
                 id: widget.id,
                 title: _titleController.text,
@@ -76,13 +76,14 @@ class _RegaudioPageState extends State<RegaudioPage> {
                 imageUrls: SelectedImages.toList(),
               );
 
-              Kaydet(context, widget.id, note,mediaImages);
-              mediaImages.clear();
+              await context.read<SpeechViewModel>()
+                  .saveAudioNote(context, widget.id, note, mediaImages);
             },
           ),
           IconButton(
-            icon: Icon(Icons.picture_as_pdf,color: AppColors.secondwhite,),
-            onPressed: () {
+            icon: Icon(Icons.picture_as_pdf, color: AppColors.secondwhite),
+            onPressed: (images.isNotEmpty || SelectedImages.isNotEmpty)
+                ? () {
               final note = AudioNote(
                 id: widget.id,
                 title: _titleController.text,
@@ -90,7 +91,8 @@ class _RegaudioPageState extends State<RegaudioPage> {
                 imageUrls: SelectedImages.toList(),
               );
               createPdf(context, note, images);
-            },
+            }
+                : null, // veriler yoksa pasif
           ),
         ],
       ),

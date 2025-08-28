@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:firebase_core/firebase_core.dart';
 import 'package:flutter/services.dart';
+import 'package:flutter_easyloading/flutter_easyloading.dart';
 import 'package:flutter_phoenix/flutter_phoenix.dart';
 import 'package:meetingmate/View/Login/loginpage.dart';
 import 'package:meetingmate/View/Login/rememberme.dart';
@@ -54,9 +55,26 @@ void main() async {
          ChangeNotifierProvider(create: (_) => SifreYenile()),
          ChangeNotifierProvider<SettingsManager>(create: (_) => SettingsManager(),), // factory constructor hep aynı instance'ı döndürüyor),
        ],
-           child: const MyApp()),
+           child: const MyApp(),
+       ),
      ),
       );
+  configLoading();
+}
+void configLoading() {
+  EasyLoading.instance
+    ..displayDuration = const Duration(milliseconds: 2000)
+    ..indicatorType = EasyLoadingIndicatorType.fadingCircle
+    ..loadingStyle = EasyLoadingStyle.dark
+    ..indicatorSize = 45.0
+    ..radius = 10.0
+    ..progressColor = Colors.yellow
+    ..backgroundColor = Colors.green
+    ..indicatorColor = Colors.yellow
+    ..textColor = Colors.yellow
+    ..maskColor = Colors.blue.withOpacity(0.5)
+    ..userInteractions = true
+    ..dismissOnTap = false;
 }
 
 class MyApp extends StatelessWidget {
@@ -75,6 +93,7 @@ class MyApp extends StatelessWidget {
           darkTheme: customDarkTheme,
           themeMode: settings.themeMode,
           home: LoginScreen(),
+          builder: EasyLoading.init(),
         );
       },
     );

@@ -1,8 +1,8 @@
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_easyloading/flutter_easyloading.dart';
 import 'package:meetingmate/View/TodayNotes/NotePage.dart';
 import 'package:meetingmate/utils/color.dart';
-import 'package:meetingmate/utils/fonts.dart';
 import 'package:meetingmate/utils/infocard.dart';
 import 'package:meetingmate/viewmodels/all.providers.dart';
 import 'package:meetingmate/viewmodels/noteviewmodel/add_chooise_note_viewmodel.dart';
@@ -52,10 +52,9 @@ class TodolistItemWidget extends StatelessWidget {
 
               onDismissed: (direction) async {
                 await context.read<DeleteNoteViewModel>().deleteNoteById(noteList[index].id);
+                await nvm.fetchNotes(noteList[index].createdAt);
                 nvm.chooiseNotes.remove(noteList[index]);
-                ScaffoldMessenger.of(context).showSnackBar(
-                  SnackBar(content: Text("Not silindi")),
-                );
+                EasyLoading.showToast('Not silindi',toastPosition: EasyLoadingToastPosition.bottom);
                 vm.loadNotes();
               },
 

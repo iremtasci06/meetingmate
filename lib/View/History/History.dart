@@ -61,7 +61,7 @@ class _HistoryPageState extends State<HistoryPage> {
           Consumer<BottomBarProvider>(
             builder: (context, fvm, child) {
               return DropdownButton<String>(
-                iconSize: 24,
+                iconSize: 30,
                 value: fvm.selectedFilter,
                 underline: SizedBox(),
                 dropdownColor: Colors.grey[800],
@@ -132,7 +132,7 @@ class _HistoryPageState extends State<HistoryPage> {
                       leading: Icon(Icons.note_alt_outlined,color: AppColors.mor1,),
                       title: Text(formattedDate, style: TextStyle(fontSize: 18)),
                       subtitle: Text(note.note ?? '',
-                          style: TextStyle(color: AppColors.neongreen)),
+                          style: TextStyle(color: AppColors.neongreen,fontSize: 15)),
                       trailing: Icon(Icons.arrow_forward_ios,color: AppColors.darkyellow,),
                       onTap: () {
                         Navigator.push(

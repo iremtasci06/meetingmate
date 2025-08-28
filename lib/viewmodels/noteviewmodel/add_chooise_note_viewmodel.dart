@@ -1,4 +1,5 @@
 import 'package:flutter/cupertino.dart';
+import 'package:meetingmate/models/audio_model.dart';
 import 'package:meetingmate/models/notes_model.dart';
 import 'package:meetingmate/services/note_service.dart';
 

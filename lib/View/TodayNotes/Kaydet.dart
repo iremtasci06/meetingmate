@@ -3,6 +3,7 @@ import 'dart:io';
 import 'package:meetingmate/models/audio_model.dart';
 import 'package:meetingmate/viewmodels/audioviewmodel/addviewmodel.dart';
 import 'package:meetingmate/viewmodels/audioviewmodel/speechviewmodel.dart';
+import 'package:meetingmate/viewmodels/mediaviewmodel.dart';
 import 'package:provider/provider.dart';
 import 'package:flutter_image_compress/flutter_image_compress.dart';
 Future<XFile?> convertToWebP(File file) async {

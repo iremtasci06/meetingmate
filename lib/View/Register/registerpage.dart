@@ -1,8 +1,10 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_easyloading/flutter_easyloading.dart';
 import 'package:meetingmate/utils/Buttons.dart';
 import 'package:meetingmate/utils/appBar.dart';
 import 'package:meetingmate/View/Login/loginpage.dart';
 import 'package:meetingmate/viewmodels/all.providers.dart';
+import 'package:meetingmate/viewmodels/settingsviewmodel.dart';
 import 'package:meetingmate/viewmodels/userviewmodel/register_viewmodel.dart';
 import 'package:meetingmate/utils/color.dart';
 import 'package:meetingmate/utils/fonts.dart';
@@ -17,12 +19,13 @@ class RegisterScreen extends StatefulWidget {
 }
 
 class _RegisterScreenState extends State<RegisterScreen> {
+  final _formKey = GlobalKey<FormState>();
   final TextEditingController _emailController = TextEditingController();
   final TextEditingController _usernameController = TextEditingController();
   final TextEditingController _passwordController = TextEditingController();
-  final TextEditingController _confirmPasswordController =
-  TextEditingController();
-
+  final TextEditingController _confirmPasswordController = TextEditingController();
+  bool _showNew = false;
+  bool _showConfirm = false;
   @override
   void dispose() {
     _emailController.dispose();
@@ -34,157 +37,156 @@ class _RegisterScreenState extends State<RegisterScreen> {
 
   @override
   Widget build(BuildContext context) {
+    final settings = context.watch<SettingsManager>();
+    final isDark = settings.themeMode == ThemeMode.dark;
     final userVM = Provider.of<RegisterViewModel>(context, listen: false);
     final screenHeight = MediaQuery.of(context).size.height;
-    final screenWidth = MediaQuery.of(context).size.width;
 
     return Scaffold(
       appBar: CustomAppBar(title: 'Kayıt Ol'),
-      body: Stack(
-        children: [
-          // İstersen buraya gradient veya CustomPaint ekleyebilirsin
-          SafeArea(
-            child: SingleChildScrollView(
-              padding: const EdgeInsets.symmetric(horizontal: 20),
-              child: ConstrainedBox(
-                constraints: BoxConstraints(minHeight: screenHeight * 0.9),
-                child: Column(
-                  mainAxisAlignment: MainAxisAlignment.center,
-                  children: [
-                    Text(
-                      'Hemen Şimdi Kaydol!',
-                      style: AppFonts.Firstfont(
-                        color: AppColors.mor1,
-                        fontSize: 24,
-                        fontWeight: FontWeight.bold,
-                      ),
+      body:SafeArea(
+        child:Padding(
+          padding: const EdgeInsets.symmetric(horizontal: 16.0,vertical: 20),
+          child: Center(
+            child: ConstrainedBox(
+              constraints: BoxConstraints(minHeight: screenHeight),
+              child: Form(
+                key: _formKey,
+                child: ListView(
+                children: [
+                  SizedBox(height: screenHeight/7,),
+                  Text('Hemen şimdi kayıt olun!',
+                    style: TextStyle(
+                      fontSize: 22,
+                      fontWeight: FontWeight.bold,
+                      color:  AppColors.darkyellow,
                     ),
-                    SizedBox(height: screenHeight * 0.05),
+                    textAlign: TextAlign.center,
+                  ),
+                  SizedBox(height: 20,),
+                  TextFormField(decoration: _decoration('Email',prefixIcon: Icons.mail), controller: _emailController,),
+                  SizedBox(height: 20,),
+                  TextFormField(
+                    decoration: _decoration('Kullanıcı Adı',prefixIcon: Icons.person),
+                    controller: _usernameController,
+                  ),
+                  SizedBox(height: 20,),
+                  TextFormField(
+                    controller: _passwordController,
+                    obscureText: !_showNew,
+                    decoration: _decoration(
+                      'Şifre',
+                      prefixIcon: Icons.lock,
+                      obscure: true,
+                      shown: !_showNew,
+                      onToggle: () => setState(() => _showNew = !_showNew),
+                    ),
+                  ),
+                  SizedBox(height: 20,),
+                  TextFormField(
+                    controller: _confirmPasswordController,
+                    obscureText: !_showConfirm,
+                    decoration: _decoration(
+                      'Şifre (Tekrar)',
+                      prefixIcon: Icons.lock_reset,
+                      obscure: true,
+                      shown: !_showConfirm,
+                      onToggle: () => setState(() => _showConfirm = !_showConfirm),
+                    ),
+                  ),
+                  SizedBox(height: 30,),
+                  SizedBox(
+                    width: double.infinity,
+                    height: 50,
+                    child: RegisterButton(
+                      text: "Kayıt Ol",
+                      textStyle: TextStyle(fontSize: 20),
+                      backgroundColor: isDark ? AppColors.mor2 : AppColors.darkyellow,
+                      onPressed: () async {
+                        if (_passwordController.text.trim() !=
+                            _confirmPasswordController.text.trim()) {
+                          EasyLoading.showToast('Şifreler eşleşmiyor',toastPosition: EasyLoadingToastPosition.bottom,);
+                          return;
+                        }
 
-                    _buildTextField(
-                        controller: _emailController,
-                        hint: 'Email',
-                        icon: Icons.mail),
-                    SizedBox(height: screenHeight * 0.03),
+                        final newUser = Users(
+                          email: _emailController.text.trim(),
+                          name: _usernameController.text.trim(),
+                          sifre: _passwordController.text.trim(),
+                        );
 
-                    _buildTextField(
-                        controller: _usernameController,
-                        hint: 'Kullanıcı Adı',
-                        icon: Icons.person),
-                    SizedBox(height: screenHeight * 0.03),
+                        final result = await userVM.addUser(newUser);
 
-                    _buildPasswordField(
-                        controller: _passwordController, hint: 'Şifrenizi girin'),
-                    SizedBox(height: screenHeight * 0.03),
-
-                    _buildPasswordField(
-                        controller: _confirmPasswordController,
-                        hint: 'Şifrenizi tekrar girin'),
-                    SizedBox(height: screenHeight * 0.04),
-
-                    SizedBox(
-                      width: double.infinity,
-                      height: 50,
-                      child: RegisterButton(
-                        text: "Kayıt Ol",
-                        backgroundColor: AppColors.orange,
-                        onPressed: () async {
-                          if (_passwordController.text.trim() !=
-                              _confirmPasswordController.text.trim()) {
-                            ScaffoldMessenger.of(context).showSnackBar(
-                              const SnackBar(content: Text("Şifreler eşleşmiyor")),
-                            );
-                            return;
-                          }
-
-                          final newUser = Users(
-                            email: _emailController.text.trim(),
-                            name: _usernameController.text.trim(),
-                            sifre: _passwordController.text.trim(),
+                        if (result != null) {
+                          EasyLoading.showToast(result,toastPosition: EasyLoadingToastPosition.bottom,);
+                          /*ScaffoldMessenger.of(context)
+                              .showSnackBar(SnackBar(content: Text(result)));*/
+                        } else {
+                          Navigator.pushReplacement(
+                            context,
+                            MaterialPageRoute(
+                                builder: (_) => const LoginScreen()),
                           );
+                          EasyLoading.showSuccess('Kayıt Başarılı !');
+                        }
+                      },
+                    ),
+                  ),
+                  SizedBox(height: screenHeight * 0.03),
 
-                          final result = await userVM.addUser(newUser);
-
-                          if (result != null) {
-                            ScaffoldMessenger.of(context)
-                                .showSnackBar(SnackBar(content: Text(result)));
-                          } else {
-                            Navigator.pushReplacement(
-                              context,
-                              MaterialPageRoute(
-                                  builder: (_) => const LoginScreen()),
-                            );
-                          }
-                        },
+                  Row(
+                    mainAxisAlignment: MainAxisAlignment.center,
+                    children: [
+                      Text(
+                        'Zaten hesabın var mı?',
+                        style: TextStyle(color: isDark ? Colors.grey : Colors.grey[800]),
                       ),
-                    ),
-                    SizedBox(height: screenHeight * 0.03),
-
-                    Row(
-                      mainAxisAlignment: MainAxisAlignment.center,
-                      children: [
-                        const Text(
-                          'Zaten hesabın var mı?',
-                          style: TextStyle(color: Colors.grey),
-                        ),
-                        CustomTextButton(
-                          onPressed: () => Navigator.pop(context),
-                          text: " Giriş Yap",
-                          textStyle: AppFonts.Firstfont(
-                              color: AppColors.orange,
-                              fontSize: 16,
-                              fontWeight: FontWeight.bold),
-                        ),
-                      ],
-                    ),
-                  ],
-                ),
+                      CustomTextButton(
+                        onPressed: () => Navigator.pop(context),
+                        text: " Giriş Yap",
+                        textStyle: AppFonts.Firstfont(
+                            color: isDark ? AppColors.mor2:AppColors.darkyellow,
+                            fontSize: 18,
+                            fontWeight: FontWeight.bold),
+                      ),
+                    ],
+                  ),
+                ],
+              ),
               ),
             ),
           ),
-        ],
-      ),
-    );
-  }
-
-  Widget _buildTextField(
-      {required TextEditingController controller,
-        required String hint,
-        required IconData icon}) {
-    return TextField(
-      controller: controller,
-      decoration: InputDecoration(
-        hintText: hint,
-        prefixIcon: Icon(icon),
-        border: OutlineInputBorder(
-          borderRadius: BorderRadius.circular(14),
         ),
       ),
     );
   }
 
-  Widget _buildPasswordField(
-      {required TextEditingController controller, required String hint}) {
-    return Consumer<PasswordVisibilityProvider>(
-      builder: (context, visibilityProvider, child) {
-        return TextField(
-          controller: controller,
-          obscureText: visibilityProvider.isObscure,
-          decoration: InputDecoration(
-            hintText: hint,
-            prefixIcon: const Icon(Icons.lock),
-            border: OutlineInputBorder(
-              borderRadius: BorderRadius.circular(14),
-            ),
-            suffixIcon: IconButton(
-              icon: Icon(visibilityProvider.isObscure
-                  ? Icons.visibility_off
-                  : Icons.visibility),
-              onPressed: visibilityProvider.toggleVisibility,
-            ),
-          ),
-        );
-      },
+  InputDecoration _decoration(String label,
+      {bool obscure = false,
+        VoidCallback? onToggle,
+        bool shown = false,
+        IconData? prefixIcon, // artık opsiyonel
+        Widget? suffixIcon,   // artık opsiyonel
+      }) {
+    return InputDecoration(
+      labelText: label,
+      filled: true,
+      fillColor: Theme.of(context).colorScheme.surfaceContainerHighest,
+      border: OutlineInputBorder(borderRadius: BorderRadius.circular(16)),
+      enabledBorder: OutlineInputBorder(
+        borderRadius: BorderRadius.circular(16),
+        borderSide: BorderSide(color: Theme.of(context).dividerColor),
+      ),
+      prefixIcon: Icon(prefixIcon),
+      suffixIcon: suffixIcon ??
+          (obscure
+              ? IconButton(
+            icon: Icon(shown ? Icons.visibility_off : Icons.visibility),
+            onPressed: onToggle,
+            tooltip: shown ? 'Gizle' : 'Göster',
+          )
+              : null),
+      contentPadding: const EdgeInsets.symmetric(horizontal: 16, vertical: 14),
     );
   }
 }

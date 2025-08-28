@@ -22,7 +22,7 @@ class AnasayfaPage extends StatelessWidget {
         title: 'Anasayfa',
         automaticallyImplyLeading: false,
       ),
-      body: SingleChildScrollView(
+      body:SingleChildScrollView(
         child: Padding(
           padding: const EdgeInsets.all(16.0),
           child: Center(
@@ -98,6 +98,7 @@ class AnasayfaPage extends StatelessWidget {
       ),
     );
   }
+
 }
 
 Widget _buildHomeButton({
@@ -111,7 +112,7 @@ Widget _buildHomeButton({
     onTap: onTap,
     child: Container(
       width: 140,
-      height: 200,
+      height: 180,
         decoration: BoxDecoration(
           gradient: isDark
               ? LinearGradient(
