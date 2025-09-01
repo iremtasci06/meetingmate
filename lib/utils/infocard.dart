@@ -1,15 +1,15 @@
+import 'package:Notlarim/utils/color.dart';
 import 'package:flutter/material.dart';
-import 'package:meetingmate/utils/color.dart';
 
-Widget buildInfoMessage(String message, bool isDark) {
+Widget buildInfoMessage(String message, bool isDark,Color color1,Color color2) {
   return Container(
     margin: const EdgeInsets.symmetric(vertical: 12),
     padding: const EdgeInsets.all(16),
     decoration: BoxDecoration(
       gradient: LinearGradient(
         colors: isDark
-            ? [Colors.grey.shade900,Colors.grey.shade600]
-            : [ Colors.white,AppColors.darkyellow.withOpacity(0.9)],
+            ? [Colors.grey.shade700,Colors.grey.shade500]
+            : [ color2,color1],
         begin: Alignment.centerLeft,
         end: Alignment.centerRight,
       ),

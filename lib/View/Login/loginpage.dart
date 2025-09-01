@@ -1,14 +1,15 @@
+import 'package:Notlarim/View/Login/ResetPassword.dart';
+import 'package:Notlarim/View/Login/rememberme.dart';
+import 'package:Notlarim/View/Register/registerpage.dart';
+import 'package:Notlarim/View/home/homepage.dart';
+import 'package:Notlarim/utils/Buttons.dart';
+import 'package:Notlarim/utils/appBar.dart';
+import 'package:Notlarim/utils/color.dart';
+import 'package:Notlarim/utils/fonts.dart';
+import 'package:Notlarim/viewmodels/settingsviewmodel.dart';
+import 'package:Notlarim/viewmodels/userviewmodel/login_viewmodel.dart';
 import 'package:flutter/material.dart';
-import 'package:meetingmate/View/Login/ResetPassword.dart';
-import 'package:meetingmate/View/Login/rememberme.dart';
-import 'package:meetingmate/View/home/homepage.dart';
-import 'package:meetingmate/View/Register/registerpage.dart';
-import 'package:meetingmate/utils/appBar.dart';
-import 'package:meetingmate/utils/Buttons.dart';
-import 'package:meetingmate/utils/color.dart';
-import 'package:meetingmate/utils/fonts.dart';
-import 'package:meetingmate/viewmodels/settingsviewmodel.dart';
-import 'package:meetingmate/viewmodels/userviewmodel/login_viewmodel.dart';
+import 'package:flutter_easyloading/flutter_easyloading.dart';
 import 'package:provider/provider.dart';
 
 class LoginScreen extends StatefulWidget {
@@ -52,7 +53,7 @@ class _LoginScreenState extends State<LoginScreen> {
     final isDark = settings.themeMode == ThemeMode.dark;
 
     return Scaffold(
-      appBar: CustomAppBar(title: 'MeetingMate'),
+      appBar: CustomAppBar(title: 'Akıllı Defter'),
       resizeToAvoidBottomInset: true,
       body:SafeArea(
         child: Padding(
@@ -66,7 +67,7 @@ class _LoginScreenState extends State<LoginScreen> {
                   Text('HOŞGELDİNİZ !',
                     style: TextStyle(
                         fontSize: 25,
-                        fontWeight: FontWeight.w600,
+                        fontWeight: FontWeight.w500,
                         color:AppColors.darkyellow
                     ),textAlign: TextAlign.center,),
                   SizedBox(height: 30,),
@@ -100,16 +101,18 @@ class _LoginScreenState extends State<LoginScreen> {
                         );
 
                         if (result != null) {
-                          ScaffoldMessenger.of(context).showSnackBar(
-                            SnackBar(content: Text(result)),
-                          );
+                          EasyLoading.showToast(result);
                         } else {
-                          Navigator.pushReplacement(
-                            context,
-                            MaterialPageRoute(
-                              builder: (_) => const AnasayfaPage(),
-                            ),
-                          );
+                          EasyLoading.show(status: 'Giriş yapılıyor...');
+
+                          // kısa bekleme süresi ekle (progress gözükmesi için)
+                          Future.delayed(const Duration(seconds: 2), () {
+                            EasyLoading.dismiss(); // progress kapat
+                            Navigator.pushReplacement(
+                              context,
+                              MaterialPageRoute(builder: (_) => const AnasayfaPage()),
+                            );
+                          });
                         }
                       },
                       style: ElevatedButton.styleFrom(

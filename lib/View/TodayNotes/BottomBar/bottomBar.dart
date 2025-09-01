@@ -1,8 +1,9 @@
+import 'package:Notlarim/View/TodayNotes/BottomBar/bottombar_fontdialog.dart';
+import 'package:Notlarim/View/TodayNotes/BottomBar/bottombar_image/bottombar_imagedialog.dart';
+import 'package:Notlarim/View/TodayNotes/BottomBar/bottombar_pickerdialog.dart';
+import 'package:Notlarim/viewmodels/all.providers.dart';
 import 'package:flutter/material.dart';
-import 'package:meetingmate/View/TodayNotes/BottomBar/bottombar_fontdialog.dart';
-import 'package:meetingmate/View/TodayNotes/BottomBar/bottombar_image/bottombar_imagedialog.dart';
-import 'package:meetingmate/View/TodayNotes/BottomBar/bottombar_pickerdialog.dart';
-import 'package:meetingmate/viewmodels/all.providers.dart';
+import 'package:flutter_easyloading/flutter_easyloading.dart';
 import 'package:provider/provider.dart';
 
 /// 2️⃣ CustomBottomBar widget
@@ -25,17 +26,17 @@ class CustomBottomBar extends StatelessWidget {
       onTap: (index) {
         context.read<BottomBarProvider>().changeIndex(index);
 
-        if(index == 0) FontAc(context);
-        if(index == 1) PaletteAc(context);
-        if(index == 2 && sayac<4) {FotoorGaleri(context,id);}
-        else{
-          ScaffoldMessenger.of(context).showSnackBar(
-          SnackBar(
-          content: Text("Sadece 4 resim ekleyebilirsiniz"),
-          duration: const Duration(seconds: 2),
-          ),
-        );
-      };
+        if (index == 0) {
+          FontAc(context);
+        } else if (index == 1) {
+          PaletteAc(context);
+        } else if (index == 2) {
+          if (sayac < 4) {
+            FotoorGaleri(context, id);
+          } else {
+            EasyLoading.showToast('Sadece 4 resim ekleyebilirsiniz !');
+          }
+        }
       },
       items: const [
         BottomNavigationBarItem(icon: Icon(Icons.create_outlined), label: 'Yazı Stili'),

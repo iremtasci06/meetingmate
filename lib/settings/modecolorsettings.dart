@@ -1,5 +1,4 @@
 import 'package:flutter/material.dart';
-import 'package:meetingmate/utils/color.dart';
 
 final ThemeData customLightTheme = ThemeData(
   brightness: Brightness.light,

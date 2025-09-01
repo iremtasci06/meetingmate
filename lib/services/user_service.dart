@@ -1,7 +1,7 @@
+import 'package:Notlarim/models/users_model.dart';
+import 'package:Notlarim/services/note_service.dart';
 import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:firebase_auth/firebase_auth.dart';
-import 'package:meetingmate/models/users_model.dart';
-import 'package:meetingmate/services/note_service.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 class UserService {

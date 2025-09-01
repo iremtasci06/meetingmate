@@ -1,6 +1,4 @@
 import 'package:flutter/material.dart';
-import 'package:meetingmate/viewmodels/settingsviewmodel.dart';
-import 'package:provider/provider.dart';
 
 class AppColors {
   static const Color darkyellow =Color(0xFFFFB200);//Color(0xFF7E1891);      // mor ton

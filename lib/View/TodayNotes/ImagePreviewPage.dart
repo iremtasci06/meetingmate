@@ -1,7 +1,6 @@
 import 'dart:io';
+import 'package:Notlarim/viewmodels/mediaviewmodel.dart';
 import 'package:flutter/material.dart';
-import 'package:meetingmate/View/Notes/addnotepage.dart';
-import 'package:meetingmate/viewmodels/mediaviewmodel.dart';
 import 'package:provider/provider.dart';
 
 class ImagePreviewPage extends StatelessWidget {

@@ -1,7 +1,7 @@
 
+import 'package:Notlarim/models/notes_model.dart';
+import 'package:Notlarim/services/note_service.dart';
 import 'package:flutter/cupertino.dart';
-import 'package:meetingmate/models/notes_model.dart';
-import 'package:meetingmate/services/note_service.dart';
 
 class TodayNoteViewModel extends ChangeNotifier{
   final NoteServicee _noteServicee = NoteServicee();

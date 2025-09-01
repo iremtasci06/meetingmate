@@ -1,6 +1,6 @@
 
+import 'package:Notlarim/services/user_service.dart';
 import 'package:flutter/cupertino.dart';
-import 'package:meetingmate/services/user_service.dart';
 
 class LoginViewModel extends ChangeNotifier {
   final UserService _userService = UserService();

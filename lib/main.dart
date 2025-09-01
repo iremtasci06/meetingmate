@@ -1,26 +1,28 @@
+import 'package:Notlarim/View/Login/loginpage.dart';
+import 'package:Notlarim/View/Login/rememberme.dart';
+import 'package:Notlarim/View/SplashScreen.dart';
+import 'package:Notlarim/settings/modecolorsettings.dart';
+import 'package:Notlarim/viewmodels/all.providers.dart';
+import 'package:Notlarim/viewmodels/audioviewmodel/addviewmodel.dart';
+import 'package:Notlarim/viewmodels/audioviewmodel/delete_imageviewmodel.dart';
+import 'package:Notlarim/viewmodels/audioviewmodel/speechviewmodel.dart';
+import 'package:Notlarim/viewmodels/mediaviewmodel.dart';
+import 'package:Notlarim/viewmodels/noteviewmodel/add_chooise_note_viewmodel.dart';
+import 'package:Notlarim/viewmodels/noteviewmodel/delete_noteviewmodel.dart';
+import 'package:Notlarim/viewmodels/noteviewmodel/past_noteviewmodel.dart';
+import 'package:Notlarim/viewmodels/noteviewmodel/today_noteviewmodel.dart';
+import 'package:Notlarim/viewmodels/settingsviewmodel.dart';
+import 'package:Notlarim/viewmodels/userviewmodel/delete_user_viewmodel.dart';
+import 'package:Notlarim/viewmodels/userviewmodel/login_viewmodel.dart';
+import 'package:Notlarim/viewmodels/userviewmodel/register_viewmodel.dart';
 import 'package:flutter/material.dart';
 import 'package:firebase_core/firebase_core.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_easyloading/flutter_easyloading.dart';
 import 'package:flutter_phoenix/flutter_phoenix.dart';
-import 'package:meetingmate/View/Login/loginpage.dart';
-import 'package:meetingmate/View/Login/rememberme.dart';
-import 'package:meetingmate/settings/modecolorsettings.dart';
-import 'package:meetingmate/viewmodels/all.providers.dart';
-import 'package:meetingmate/viewmodels/audioviewmodel/addviewmodel.dart';
-import 'package:meetingmate/viewmodels/audioviewmodel/delete_imageviewmodel.dart';
-import 'package:meetingmate/viewmodels/audioviewmodel/speechviewmodel.dart';
-import 'package:meetingmate/viewmodels/mediaviewmodel.dart';
-import 'package:meetingmate/viewmodels/noteviewmodel/add_chooise_note_viewmodel.dart';
-import 'package:meetingmate/viewmodels/noteviewmodel/delete_noteviewmodel.dart';
-import 'package:meetingmate/viewmodels/noteviewmodel/past_noteviewmodel.dart';
-import 'package:meetingmate/viewmodels/noteviewmodel/today_noteviewmodel.dart';
-import 'package:meetingmate/viewmodels/settingsviewmodel.dart';
-import 'package:meetingmate/viewmodels/userviewmodel/delete_user_viewmodel.dart';
-import 'package:meetingmate/viewmodels/userviewmodel/login_viewmodel.dart';
-import 'package:meetingmate/viewmodels/userviewmodel/register_viewmodel.dart';
 import 'package:provider/provider.dart';
 import 'firebase_options.dart';
+import 'package:intl/date_symbol_data_local.dart';
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
   await SystemChrome.setPreferredOrientations([
@@ -32,9 +34,10 @@ void main() async {
   await Firebase.initializeApp(
     options: DefaultFirebaseOptions.currentPlatform,
   );
-
+  await initializeDateFormatting('tr_TR', null);
+  //final rememberMe = RememberMe();
+  //await rememberMe.loadRememberMe();
   runApp(
-
      Phoenix(
        child: MultiProvider(providers: [
          ChangeNotifierProvider(create: (_) =>RegisterViewModel()),//kayıt için
@@ -51,7 +54,13 @@ void main() async {
          ChangeNotifierProvider(create: (_) => SpeechViewModel()),
          ChangeNotifierProvider(create: (_) => DeleteImageViewModel()),
          ChangeNotifierProvider(create: (_) => DeleteViewModel()), //user siler
-         ChangeNotifierProvider(create: (_) => RememberMe()),
+         //ChangeNotifierProvider(create: (_) => rememberMe),
+         ChangeNotifierProvider(
+           create: (_) {
+             final rm = RememberMe();
+             return rm;
+           },
+         ),
          ChangeNotifierProvider(create: (_) => SifreYenile()),
          ChangeNotifierProvider<SettingsManager>(create: (_) => SettingsManager(),), // factory constructor hep aynı instance'ı döndürüyor),
        ],
@@ -83,16 +92,15 @@ class MyApp extends StatelessWidget {
   // This widget is the root of your application.
   @override
   Widget build(BuildContext context) {
-    final settings = context.watch<SettingsManager>();
-
     return Consumer<SettingsManager>(
       builder: (context, settings, child) {
         return MaterialApp(
+          locale: const Locale('tr', 'TR'),
           debugShowCheckedModeBanner: false,
           theme: customLightTheme,
           darkTheme: customDarkTheme,
           themeMode: settings.themeMode,
-          home: LoginScreen(),
+          home: SplashScreen(),
           builder: EasyLoading.init(),
         );
       },

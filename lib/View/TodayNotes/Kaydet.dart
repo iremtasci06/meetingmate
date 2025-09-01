@@ -1,21 +1,22 @@
+import 'package:Notlarim/models/audio_model.dart';
+import 'package:Notlarim/viewmodels/audioviewmodel/speechviewmodel.dart';
 import 'package:flutter/material.dart';
 import 'dart:io';
-import 'package:meetingmate/models/audio_model.dart';
-import 'package:meetingmate/viewmodels/audioviewmodel/addviewmodel.dart';
-import 'package:meetingmate/viewmodels/audioviewmodel/speechviewmodel.dart';
-import 'package:meetingmate/viewmodels/mediaviewmodel.dart';
 import 'package:provider/provider.dart';
 import 'package:flutter_image_compress/flutter_image_compress.dart';
+import 'dart:io';
+import 'package:flutter/material.dart';
+import 'package:flutter_image_compress/flutter_image_compress.dart';
+import 'package:flutter_easyloading/flutter_easyloading.dart';
+
 Future<XFile?> convertToWebP(File file) async {
   final targetPath = file.path.replaceAll(RegExp(r'\.\w+$'), '.webp');
-
   final result = await FlutterImageCompress.compressAndGetFile(
     file.absolute.path,
     targetPath,
     format: CompressFormat.webp,
     quality: 80,
   );
-
   if (result == null) return null;
   return XFile(result.path);
 }
@@ -27,26 +28,35 @@ Future<void> Kaydet(
     List<File> newImages, // sadece yeni seçilenler
     ) async {
 
-  final audioVM = context.read<AudioViewModel>();
+  final speechVM = context.read<SpeechViewModel>();
 
-  List<File> processedImages = [];
-
-  // Listeyi kopyalayarak iterasyon yapıyoruz, böylece ConcurrentModification hatası yok
-  final imagesToProcess = List<File>.from(newImages);
-
-  for (var file in imagesToProcess) {
-    final fileSize = await file.length();
-    if (fileSize > 5 * 1024 * 1024) {
-      // 5MB'dan büyük resimleri atla
-      continue;
-    }
-    final webpFile = await convertToWebP(file);
-    if (webpFile != null) processedImages.add(File(webpFile.path));
+  if (newImages.isEmpty) {
+    EasyLoading.showInfo('Önce resim eklemelisiniz!');
+    return;
   }
 
   try {
-    // Firebase'e sadece yeni ve uygun dosyalar yüklenir, eski resimler zaten note.imageUrls içinde
-    final String? result = await audioVM.saveAudio(
+    EasyLoading.show(status: 'Resimler işleniyor...');
+
+    // 🔹 Resimleri paralel olarak WebP’ye çevir
+    final processedImages = await Future.wait(
+      newImages.map((file) async {
+        final fileSize = await file.length();
+        if (fileSize > 5 * 1024 * 1024) return null; // 5MB üstü atla
+        final webpFile = await convertToWebP(file);
+        return webpFile != null ? File(webpFile.path) : null;
+      }),
+    ).then((list) => list.whereType<File>().toList());
+
+    if (processedImages.isEmpty) {
+      EasyLoading.showInfo('Geçerli resim bulunamadı!');
+      return;
+    }
+
+    EasyLoading.show(status: 'not kaydediliyor...');
+
+    // 🔹 Firebase’e paralel yükleme
+    final result = await speechVM.saveAudioNote(
       context,
       id,
       AudioNote(
@@ -57,19 +67,14 @@ Future<void> Kaydet(
       ),
       processedImages,
     );
+    if(result == null){
+      EasyLoading.showToast('Not kaydedildi');
+    }
 
-    ScaffoldMessenger.of(context).showSnackBar(
-      SnackBar(
-        content: Text(result ?? "Not başarıyla kaydedildi!"),
-        duration: const Duration(seconds: 2),
-      ),
-    );
+    EasyLoading.dismiss();
+
   } catch (e) {
-    ScaffoldMessenger.of(context).showSnackBar(
-      SnackBar(
-        content: Text("Kaydetme sırasında hata: $e"),
-        duration: const Duration(seconds: 3),
-      ),
-    );
+    EasyLoading.dismiss();
   }
 }
+

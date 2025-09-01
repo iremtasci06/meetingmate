@@ -1,6 +1,6 @@
+import 'package:Notlarim/utils/fonts.dart';
+import 'package:Notlarim/viewmodels/mediaviewmodel.dart';
 import 'package:flutter/material.dart';
-import 'package:meetingmate/utils/fonts.dart';
-import 'package:meetingmate/viewmodels/mediaviewmodel.dart';
 import 'package:provider/provider.dart';
 
 void FotoorGaleri(BuildContext context,String id){

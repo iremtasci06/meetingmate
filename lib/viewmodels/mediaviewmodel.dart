@@ -1,8 +1,7 @@
 import 'dart:io';
+import 'package:Notlarim/services/audio_service.dart';
 import 'package:flutter/material.dart';
 import 'package:image_picker/image_picker.dart';
-import 'package:meetingmate/models/audio_model.dart';
-import 'package:meetingmate/services/audio_service.dart';
 
 class MediaViewModel extends ChangeNotifier {
   final ImagePicker _picker = ImagePicker();

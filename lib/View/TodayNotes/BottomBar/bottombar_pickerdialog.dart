@@ -1,6 +1,6 @@
+import 'package:Notlarim/viewmodels/all.providers.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_colorpicker/flutter_colorpicker.dart';
-import 'package:meetingmate/viewmodels/all.providers.dart';
 import 'package:provider/provider.dart';
 
 void PaletteAc(BuildContext context) {

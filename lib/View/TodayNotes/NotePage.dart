@@ -1,18 +1,19 @@
 import 'dart:io';
+import 'package:Notlarim/View/TodayNotes/BottomBar/bottomBar.dart';
+import 'package:Notlarim/View/TodayNotes/BottomBar/bottombar_pickerdialog.dart';
+import 'package:Notlarim/View/TodayNotes/ImagePreviewPage.dart';
+import 'package:Notlarim/View/TodayNotes/Kaydet.dart';
+import 'package:Notlarim/View/TodayNotes/createPDF.dart';
+import 'package:Notlarim/models/audio_model.dart';
+import 'package:Notlarim/utils/appBar.dart';
+import 'package:Notlarim/utils/color.dart';
+import 'package:Notlarim/viewmodels/all.providers.dart';
+import 'package:Notlarim/viewmodels/audioviewmodel/speechviewmodel.dart';
+import 'package:Notlarim/viewmodels/mediaviewmodel.dart';
+import 'package:Notlarim/viewmodels/settingsviewmodel.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_easyloading/flutter_easyloading.dart';
 import 'package:google_fonts/google_fonts.dart';
-import 'package:meetingmate/View/TodayNotes/BottomBar/bottomBar.dart';
-import 'package:meetingmate/View/TodayNotes/BottomBar/bottombar_pickerdialog.dart';
-import 'package:meetingmate/View/TodayNotes/ImagePreviewPage.dart';
-import 'package:meetingmate/View/TodayNotes/Kaydet.dart';
-import 'package:meetingmate/View/TodayNotes/createPDF.dart';
-import 'package:meetingmate/models/audio_model.dart';
-import 'package:meetingmate/utils/appBar.dart';
-import 'package:meetingmate/utils/color.dart';
-import 'package:meetingmate/viewmodels/all.providers.dart';
-import 'package:meetingmate/viewmodels/audioviewmodel/speechviewmodel.dart';
-import 'package:meetingmate/viewmodels/mediaviewmodel.dart';
-import 'package:meetingmate/viewmodels/settingsviewmodel.dart';
 import 'package:provider/provider.dart';
 // mvm.removeAll(widget.id);
 class RegaudioPage extends StatefulWidget {
@@ -64,7 +65,7 @@ class _RegaudioPageState extends State<RegaudioPage> {
     final String selectedfont = context.watch<BottomBarProvider>().selectedFont;
     return Scaffold(
       appBar: CustomAppBar(
-        title: 'MeetingMate Speech',
+        title: 'Not Oluştur',
         actions: [
           IconButton(
             icon: Icon(Icons.save,color: AppColors.secondwhite,),
@@ -76,8 +77,7 @@ class _RegaudioPageState extends State<RegaudioPage> {
                 imageUrls: SelectedImages.toList(),
               );
 
-              await context.read<SpeechViewModel>()
-                  .saveAudioNote(context, widget.id, note, mediaImages);
+              Kaydet(context, widget.id, note, mediaImages);
             },
           ),
           IconButton(
@@ -103,70 +103,74 @@ class _RegaudioPageState extends State<RegaudioPage> {
           children: [
             // Başlık
             Container(
+              padding: EdgeInsets.symmetric(horizontal: 16, vertical: 4),
               decoration: BoxDecoration(
-                boxShadow: [BoxShadow(color: Colors.grey.withOpacity(0.2),)],
+                color: isDark ? Colors.grey[850] : Colors.white,
+                borderRadius: BorderRadius.circular(20),
+                boxShadow: [
+                  BoxShadow(
+                    color:isDark ? Colors.white.withOpacity(0.4) :Colors.black.withOpacity(0.5),
+                    blurRadius: 8,
+                    offset: Offset(2, 2),
+                  )
+                ],
               ),
               child: TextField(
-                controller:_titleController,
+                controller: _titleController,
+                textAlign: TextAlign.center,
+                style: GoogleFonts.getFont(selectedfont, fontSize: 20, color: selectedtitlecolor),
                 decoration: InputDecoration(
-                  hintText: 'Başlık',
-                  filled: true,
-                  fillColor: isDark ?  Colors.white12:Colors.white38,
+                  hintText: "Başlık",
+                  hintStyle: TextStyle(color: Colors.grey[500]),
+                  border: InputBorder.none,
                   suffixIcon: IconButton(
-                    icon: const Icon(Icons.palette,color: AppColors.darkyellow,),
+                    icon: Icon(Icons.palette, color: AppColors.darkyellow),
                     onPressed: () {
                       PaletteActitle(context);
                     },
                   ),
                 ),
-                style: GoogleFonts.getFont(
-                    selectedfont, fontSize: 20, color: selectedtitlecolor),
-                textAlign: TextAlign.center,
               ),
             ),
             const SizedBox(height: 20),
             // Not alanı
             Expanded(
-              child: Container(
+              child:  Container(
                 padding: const EdgeInsets.all(12),
                 decoration: BoxDecoration(
+                  color: isDark ? Colors.grey[850] : Colors.white,
+                  borderRadius: BorderRadius.circular(16),
                   boxShadow: [
                     BoxShadow(
-                      color: Colors.grey.withOpacity(0.2),
-                      spreadRadius: 1,
+                      color: isDark ? Colors.white.withOpacity(0.4): Colors.black.withOpacity(0.5),
                       blurRadius: 10,
-                      offset: Offset(0, 2), // gölgenin yönü
-                    ),
+                      offset: Offset(2, 2),
+                    )
                   ],
-                  borderRadius: BorderRadius.circular(12),
                 ),
+                height: 300,
                 child: TextField(
                   controller: _contentController,
                   maxLines: null,
                   expands: true,
-                  style: GoogleFonts.getFont(
-                      selectedfont, fontSize: 20, color: selectedcolor),
+                  style: GoogleFonts.getFont(selectedfont, fontSize: 18, color: selectedcolor),
                   decoration: InputDecoration(
-                      hintText: 'Notlarınızı Buraya Yazın...',
-                      border: InputBorder.none,
-                      filled: true,
-                      fillColor: isDark ? Colors.grey[800] : Color(0xFFFFFFFF)
+                    hintText: 'Notlarınızı buraya yazın...',
+                    border: InputBorder.none,
                   ),
                 ),
               ),
             ),
             const SizedBox(height: 20),
-            SizedBox(height: 10,),
             SizedBox(
-              height: 90,
-              //child: mvm.images.isNotEmpty
-              child:images.isNotEmpty
-                  ? ListView(
+              height: 100,
+              child: images.isNotEmpty
+                  ? ListView.builder(
                 scrollDirection: Axis.horizontal,
-                //children: mvm.images.map((img)=> Padding(
-                children: images.map((img)=> Padding(
-                  padding: const EdgeInsets.all(8.0),
-                  child: GestureDetector(
+                itemCount: images.length,
+                itemBuilder: (_, index) {
+                  final img = images[index];
+                  return GestureDetector(
                     onTap: () {
                       Navigator.push(
                         context,
@@ -178,29 +182,60 @@ class _RegaudioPageState extends State<RegaudioPage> {
                         ),
                       );
                     },
-                    child: ClipRRect(
-                      borderRadius: BorderRadius.circular(12),
-                      child: buildImage(img),
+                    child: Container(
+                      margin: EdgeInsets.symmetric(horizontal: 8),
+                      decoration: BoxDecoration(
+                        borderRadius: BorderRadius.circular(12),
+                        boxShadow: [
+                          BoxShadow(
+                            color: Colors.black.withOpacity(0.1),
+                            blurRadius: 6,
+                            offset: Offset(0, 3),
+                          ),
+                        ],
+                      ),
+                      child: ClipRRect(
+                        borderRadius: BorderRadius.circular(12),
+                        child: buildImage(img),
+                      ),
                     ),
-                  ),
-                )).toList(),
+                  );
+                },
               )
-                  : Text('Henüz Resim Yok'),
+                  : Center(
+                child: Text(
+                  'Henüz Resim Yok',
+                  style: TextStyle(color: Colors.grey),
+                ),
+              ),
             ),
+            SizedBox(height: 20),
             // Alt araç çubuğu
             Row(
-              mainAxisAlignment: MainAxisAlignment.spaceAround,
+              mainAxisAlignment: MainAxisAlignment.center,
               children: [
-                CircleAvatar(
-                  backgroundColor: isDark ? AppColors.darkyellow : AppColors.black,
-                  child: IconButton(
-                    icon: Icon(
-                      Icons.mic,
-                      color: speechVM.isListening
-                          ? AppColors.neongreen
-                          : AppColors.secondwhite,
+                Container(
+                  decoration: BoxDecoration(
+                    borderRadius: BorderRadius.circular(40),
+                    boxShadow: [
+                      BoxShadow(
+                        color: isDark? Colors.white.withOpacity(0.5):Colors.black.withOpacity(0.5),
+                        blurRadius: 10,
+                        offset: Offset(2, 2),
+                      )
+                    ],
+                  ),
+                  child: CircleAvatar(
+                    radius: 28,
+                    backgroundColor: isDark ? AppColors.darkyellow : AppColors.darkyellow,
+                    child: IconButton(
+                      icon: Icon(
+                        Icons.mic,
+                        color: speechVM.isListening ? AppColors.neongreen : Colors.white,
+                        size: 28,
+                      ),
+                      onPressed: () => speechVM.listen(contentController: _contentController),
                     ),
-                    onPressed: () => speechVM.listen(contentController: _contentController),
                   ),
                 ),
               ],

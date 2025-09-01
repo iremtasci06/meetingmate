@@ -1,6 +1,7 @@
 
+import 'package:Notlarim/services/note_service.dart';
 import 'package:flutter/cupertino.dart';
-import 'package:meetingmate/services/note_service.dart';
+
 
 class DeleteNoteViewModel extends ChangeNotifier{
   final NoteServicee _noteServicee = NoteServicee();

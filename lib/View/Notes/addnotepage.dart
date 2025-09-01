@@ -1,11 +1,11 @@
+import 'package:Notlarim/View/Notes/widget/todolist_item_widget.dart';
+import 'package:Notlarim/models/notes_model.dart';
+import 'package:Notlarim/utils/appBar.dart';
+import 'package:Notlarim/utils/color.dart';
+import 'package:Notlarim/utils/fonts.dart';
+import 'package:Notlarim/viewmodels/noteviewmodel/add_chooise_note_viewmodel.dart';
+import 'package:Notlarim/viewmodels/settingsviewmodel.dart';
 import 'package:flutter/material.dart';
-import 'package:meetingmate/View/Notes/widget/todolist_item_widget.dart';
-import 'package:meetingmate/models/notes_model.dart';
-import 'package:meetingmate/utils/appBar.dart';
-import 'package:meetingmate/utils/color.dart';
-import 'package:meetingmate/utils/fonts.dart';
-import 'package:meetingmate/viewmodels/noteviewmodel/add_chooise_note_viewmodel.dart';
-import 'package:meetingmate/viewmodels/settingsviewmodel.dart';
 import 'package:provider/provider.dart';
 
 class AddNotePage extends StatefulWidget {
@@ -91,7 +91,7 @@ class _AddNotePageState extends State<AddNotePage> {
                   child: Text(
                     "Eklenen Görevler",
                     style: AppFonts.Firstfont(
-                      color: isDark ? AppColors.mor1 : AppColors.darkpink,
+                      color: isDark ? AppColors.mor1 : AppColors.mor2,
                       fontSize: 18,
                       fontWeight: FontWeight.w400
                     ),
@@ -104,7 +104,6 @@ class _AddNotePageState extends State<AddNotePage> {
             Row(
               mainAxisAlignment: MainAxisAlignment.center,
               children: [
-                //Icon(Icons.task_alt, color: Colors.white, size: 22),
                 SizedBox(width: 8),
                 CircleAvatar(
                   backgroundColor: AppColors.mor1,
@@ -118,7 +117,7 @@ class _AddNotePageState extends State<AddNotePage> {
                 Text(
                   " Görev var",
                   style: AppFonts.Firstfont(
-                    color: Colors.white,
+                    color: isDark ? Colors.white : Colors.black,
                     fontSize: 18,
                     fontWeight: FontWeight.w400,
                   ),
@@ -126,12 +125,14 @@ class _AddNotePageState extends State<AddNotePage> {
               ],
             ),
             // 🔹 Liste
-            Expanded(
-              child: AnimatedSwitcher(
-                duration: const Duration(milliseconds: 300),
-                child: TodolistItemWidget(),
-              ),
-            ),
+
+               Expanded(
+                 child: AnimatedSwitcher(
+                  duration: const Duration(milliseconds: 300),
+                  child: TodolistItemWidget(),
+                               ),
+               ),
+
           ],
         ),
       ),

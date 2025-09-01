@@ -1,7 +1,7 @@
+import 'package:Notlarim/utils/appBar.dart';
+import 'package:Notlarim/utils/color.dart';
+import 'package:Notlarim/viewmodels/settingsviewmodel.dart';
 import 'package:flutter/material.dart';
-import 'package:meetingmate/utils/appBar.dart';
-import 'package:meetingmate/utils/color.dart';
-import 'package:meetingmate/viewmodels/settingsviewmodel.dart';
 import 'package:provider/provider.dart';
 
 class ChangePasswordPage extends StatefulWidget {

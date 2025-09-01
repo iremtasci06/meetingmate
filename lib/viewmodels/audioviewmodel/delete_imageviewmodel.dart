@@ -1,5 +1,5 @@
+import 'package:Notlarim/services/audio_service.dart';
 import 'package:flutter/cupertino.dart';
-import 'package:meetingmate/services/audio_service.dart';
 
 class DeleteImageViewModel extends ChangeNotifier{
   AudioService audioService = AudioService();

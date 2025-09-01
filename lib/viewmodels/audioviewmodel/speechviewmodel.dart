@@ -1,9 +1,9 @@
 import 'dart:io';
 
+import 'package:Notlarim/models/audio_model.dart';
+import 'package:Notlarim/services/audio_service.dart';
+import 'package:Notlarim/viewmodels/mediaviewmodel.dart';
 import 'package:flutter/material.dart';
-import 'package:meetingmate/models/audio_model.dart';
-import 'package:meetingmate/services/audio_service.dart';
-import 'package:meetingmate/viewmodels/mediaviewmodel.dart';
 import 'package:provider/provider.dart';
 import 'package:speech_to_text/speech_to_text.dart' as stt;
 
@@ -89,22 +89,29 @@ class SpeechViewModel extends ChangeNotifier {
   }
 
 
-  Future<void> saveAudioNote(
+  Future<String?> saveAudioNote(
       BuildContext context,
       String id,
       AudioNote note,
       List<File> mediaImages,
       ) async {
-    final savedNote = await _audioNoteService.saveAudio(id, note, mediaImages);
+    try {
+      final savedNote = await _audioNoteService.saveAudio(
+          id, note, mediaImages);
+      if (savedNote != null) {
+        // URL’leri MediaViewModel’e bas
+        context.read<MediaViewModel>().setUrls(id, savedNote.imageUrls);
 
-    if (savedNote != null) {
-      // URL’leri MediaViewModel’e bas
-      context.read<MediaViewModel>().setUrls(id, savedNote.imageUrls);
+        // File listesini temizle
+        context.read<MediaViewModel>().removeAll(id);
 
-      // File listesini temizle
-      context.read<MediaViewModel>().removeAll(id);
-
-      notifyListeners();
+        notifyListeners();
+      }
+      return null;
+    }catch(hata){
+      return hata.toString();
     }
+
+
   }
 }

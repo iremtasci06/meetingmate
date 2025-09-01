@@ -1,14 +1,13 @@
+import 'package:Notlarim/View/Login/loginpage.dart';
+import 'package:Notlarim/models/users_model.dart';
+import 'package:Notlarim/utils/Buttons.dart';
+import 'package:Notlarim/utils/appBar.dart';
+import 'package:Notlarim/utils/color.dart';
+import 'package:Notlarim/utils/fonts.dart';
+import 'package:Notlarim/viewmodels/settingsviewmodel.dart';
+import 'package:Notlarim/viewmodels/userviewmodel/register_viewmodel.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_easyloading/flutter_easyloading.dart';
-import 'package:meetingmate/utils/Buttons.dart';
-import 'package:meetingmate/utils/appBar.dart';
-import 'package:meetingmate/View/Login/loginpage.dart';
-import 'package:meetingmate/viewmodels/all.providers.dart';
-import 'package:meetingmate/viewmodels/settingsviewmodel.dart';
-import 'package:meetingmate/viewmodels/userviewmodel/register_viewmodel.dart';
-import 'package:meetingmate/utils/color.dart';
-import 'package:meetingmate/utils/fonts.dart';
-import 'package:meetingmate/models/users_model.dart';
 import 'package:provider/provider.dart';
 
 class RegisterScreen extends StatefulWidget {

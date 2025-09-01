@@ -1,18 +1,16 @@
+import 'package:Notlarim/View/Settings/HesapSil.dart';
+import 'package:Notlarim/View/Settings/NewPassword.dart';
+import 'package:Notlarim/services/note_service.dart';
+import 'package:Notlarim/utils/appBar.dart';
+import 'package:Notlarim/utils/color.dart';
+import 'package:Notlarim/viewmodels/noteviewmodel/add_chooise_note_viewmodel.dart';
+import 'package:Notlarim/viewmodels/noteviewmodel/past_noteviewmodel.dart';
+import 'package:Notlarim/viewmodels/noteviewmodel/today_noteviewmodel.dart';
+import 'package:Notlarim/viewmodels/settingsviewmodel.dart';
 import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_phoenix/flutter_phoenix.dart';
-import 'package:meetingmate/View/Login/loginpage.dart';
-import 'package:meetingmate/View/Settings/NewPassword.dart';
-import 'package:meetingmate/services/note_service.dart';
-import 'package:meetingmate/utils/appBar.dart';
-import 'package:meetingmate/utils/color.dart';
-import 'package:meetingmate/viewmodels/noteviewmodel/add_chooise_note_viewmodel.dart';
-import 'package:meetingmate/viewmodels/noteviewmodel/delete_noteviewmodel.dart';
-import 'package:meetingmate/viewmodels/noteviewmodel/past_noteviewmodel.dart';
-import 'package:meetingmate/viewmodels/noteviewmodel/today_noteviewmodel.dart';
-import 'package:meetingmate/viewmodels/settingsviewmodel.dart';
-import 'package:meetingmate/viewmodels/userviewmodel/delete_user_viewmodel.dart';
 import 'package:provider/provider.dart';
 
 class SettingsPage extends StatelessWidget {
@@ -215,18 +213,7 @@ class SettingsPage extends StatelessWidget {
                         icon: Icons.warning,
                         iconColor: isDark ? AppColors.mor1 : AppColors.darkyellow,
                         onConfirm: () {
-                          final userId =
-                              FirebaseAuth.instance.currentUser?.uid;
-                          if (userId != null) {
-                            context.read<DeleteViewModel>().deleteUser(userId);
-                            Navigator.pushReplacement(
-                              context,
-                              MaterialPageRoute(
-                                  builder: (context) => LoginScreen()),
-                            );
-                          } else {
-                            print("Kullanıcı giriş yapmamış.");
-                          }
+                          Navigator.push(context,MaterialPageRoute(builder: (context)=>Hesapsil()));
                         },
                       );
                     },

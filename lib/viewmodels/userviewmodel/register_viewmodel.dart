@@ -1,6 +1,6 @@
+import 'package:Notlarim/models/users_model.dart';
+import 'package:Notlarim/services/user_service.dart';
 import 'package:flutter/cupertino.dart';
-import 'package:meetingmate/models/users_model.dart';
-import 'package:meetingmate/services/user_service.dart';
 
 class RegisterViewModel extends ChangeNotifier {
   final UserService _userService = UserService();

@@ -1,14 +1,13 @@
+import 'package:Notlarim/View/TodayNotes/NotePage.dart';
+import 'package:Notlarim/utils/appBar.dart';
+import 'package:Notlarim/utils/color.dart';
+import 'package:Notlarim/utils/infocard.dart';
+import 'package:Notlarim/viewmodels/all.providers.dart';
+import 'package:Notlarim/viewmodels/noteviewmodel/add_chooise_note_viewmodel.dart';
+import 'package:Notlarim/viewmodels/noteviewmodel/delete_noteviewmodel.dart';
+import 'package:Notlarim/viewmodels/noteviewmodel/today_noteviewmodel.dart';
+import 'package:Notlarim/viewmodels/settingsviewmodel.dart';
 import 'package:flutter/material.dart';
-import 'package:meetingmate/View/TodayNotes/NotePage.dart';
-import 'package:meetingmate/models/notes_model.dart';
-import 'package:meetingmate/utils/appBar.dart';
-import 'package:meetingmate/utils/color.dart';
-import 'package:meetingmate/utils/infocard.dart';
-import 'package:meetingmate/viewmodels/all.providers.dart';
-import 'package:meetingmate/viewmodels/noteviewmodel/add_chooise_note_viewmodel.dart';
-import 'package:meetingmate/viewmodels/noteviewmodel/delete_noteviewmodel.dart';
-import 'package:meetingmate/viewmodels/noteviewmodel/today_noteviewmodel.dart';
-import 'package:meetingmate/viewmodels/settingsviewmodel.dart';
 import 'package:provider/provider.dart';
 
 class TodaymeetingsPage extends StatefulWidget {
@@ -42,7 +41,7 @@ class _TodaymeetingsPageState extends State<TodaymeetingsPage> {
       body: notes.isEmpty
           ? Padding(
             padding: const EdgeInsets.all(16.0),
-            child:buildInfoMessage('Bugüne ait not yok', isDark),
+            child:buildInfoMessage('Bugüne ait not yok', isDark,AppColors.darkyellow,Colors.white),
           )
           : Padding(
             padding: const EdgeInsets.only(top:16.0),

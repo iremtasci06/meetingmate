@@ -1,10 +1,9 @@
+import 'package:Notlarim/utils/appBar.dart';
+import 'package:Notlarim/utils/color.dart';
+import 'package:Notlarim/viewmodels/settingsviewmodel.dart';
+import 'package:Notlarim/viewmodels/userviewmodel/Resetpasswviewmodel.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_easyloading/flutter_easyloading.dart';
-import 'package:meetingmate/utils/appBar.dart';
-import 'package:meetingmate/utils/color.dart';
-import 'package:meetingmate/utils/infocard.dart';
-import 'package:meetingmate/viewmodels/settingsviewmodel.dart';
-import 'package:meetingmate/viewmodels/userviewmodel/Resetpasswviewmodel.dart';
 import 'package:provider/provider.dart';
 
 class ForgotPasswordPage extends StatefulWidget {

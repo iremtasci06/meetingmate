@@ -1,6 +1,7 @@
+import 'package:Notlarim/utils/color.dart';
+import 'package:Notlarim/utils/fonts.dart';
 import 'package:flutter/material.dart';
-import 'package:meetingmate/utils/color.dart';
-import 'package:meetingmate/utils/fonts.dart';
+
 
 class CustomAppBar extends StatelessWidget implements PreferredSizeWidget {
   final String title;

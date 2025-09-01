@@ -1,12 +1,13 @@
+
+import 'package:Notlarim/View/History/History.dart';
+import 'package:Notlarim/View/Notes/Calendar.dart';
+import 'package:Notlarim/View/Settings/Settings.dart';
+import 'package:Notlarim/View/TodayNotes/Todaymeetings.dart';
+import 'package:Notlarim/utils/appBar.dart';
+import 'package:Notlarim/utils/color.dart';
+import 'package:Notlarim/utils/infocard.dart';
+import 'package:Notlarim/viewmodels/settingsviewmodel.dart';
 import 'package:flutter/material.dart';
-import 'package:meetingmate/View/Settings/Settings.dart';
-import 'package:meetingmate/View/TodayNotes/Todaymeetings.dart';
-import 'package:meetingmate/utils/appBar.dart';
-import 'package:meetingmate/View/Notes/Calendar.dart';
-import 'package:meetingmate/View/History/History.dart';
-import 'package:meetingmate/utils/color.dart';
-import 'package:meetingmate/utils/infocard.dart';
-import 'package:meetingmate/viewmodels/settingsviewmodel.dart';
 import 'package:provider/provider.dart';
 
 class AnasayfaPage extends StatelessWidget {
@@ -33,7 +34,7 @@ class AnasayfaPage extends StatelessWidget {
               child: Column(
                 mainAxisAlignment: MainAxisAlignment.center,
                 children: [
-                  buildInfoMessage("Buradaki butonlardan istediğin özelliğe hızlıca ulaşabilirsin.", isDark),
+                  buildInfoMessage("Buradaki butonlardan istediğin özelliğe hızlıca ulaşabilirsin.", isDark,AppColors.darkyellow,Colors.white),
                   SizedBox(height: widthscreen / 11),
                   Row(
                     mainAxisAlignment: MainAxisAlignment.spaceEvenly,
@@ -113,31 +114,31 @@ Widget _buildHomeButton({
     child: Container(
       width: 140,
       height: 180,
-        decoration: BoxDecoration(
-          gradient: isDark
-              ? LinearGradient(
-            colors: [Colors.black, Colors.grey.shade800],
-            begin: Alignment.topLeft,
-            end: Alignment.bottomRight,
-          )
-              : LinearGradient(
-            colors: [Colors.white, Colors.white], // tek renk görünmesi için
-            begin: Alignment.topLeft,
-            end: Alignment.bottomRight,
-          ),
-          borderRadius: BorderRadius.circular(16),
-          border: Border.all(
-            color: isDark ? Colors.grey.shade800: AppColors.darkyellow,
-            width: 2,
-          ),
-          boxShadow: [
-            BoxShadow(
-              color: isDark ? AppColors.mor1 : Colors.grey,
-              blurRadius: 10,
-              offset: isDark ? const Offset(2, 2) : const Offset(0, 0),
-            )
-          ],
+      decoration: BoxDecoration(
+        gradient: isDark
+            ? LinearGradient(
+          colors: [Colors.black, Colors.grey.shade800],
+          begin: Alignment.topLeft,
+          end: Alignment.bottomRight,
+        )
+            : LinearGradient(
+          colors: [Colors.white, Colors.white], // tek renk görünmesi için
+          begin: Alignment.topLeft,
+          end: Alignment.bottomRight,
         ),
+        borderRadius: BorderRadius.circular(30),
+        border: Border.all(
+          color: isDark ? Colors.grey.shade800: AppColors.darkyellow,
+          width: 2,
+        ),
+        boxShadow: [
+          BoxShadow(
+            color: isDark ? AppColors.mor1 : Colors.grey,
+            blurRadius: 10,
+            offset: isDark ? const Offset(2, 2) : const Offset(0, 0),
+          )
+        ],
+      ),
 
       child: Column(
         mainAxisAlignment: MainAxisAlignment.center,

@@ -1,13 +1,13 @@
+import 'package:Notlarim/View/TodayNotes/NotePage.dart';
+import 'package:Notlarim/models/notes_model.dart';
+import 'package:Notlarim/utils/appBar.dart';
+import 'package:Notlarim/utils/color.dart';
+import 'package:Notlarim/utils/infocard.dart';
+import 'package:Notlarim/viewmodels/all.providers.dart';
+import 'package:Notlarim/viewmodels/noteviewmodel/delete_noteviewmodel.dart';
+import 'package:Notlarim/viewmodels/noteviewmodel/past_noteviewmodel.dart';
+import 'package:Notlarim/viewmodels/settingsviewmodel.dart';
 import 'package:flutter/material.dart';
-import 'package:meetingmate/View/TodayNotes/NotePage.dart';
-import 'package:meetingmate/models/notes_model.dart';
-import 'package:meetingmate/utils/appBar.dart';
-import 'package:meetingmate/utils/color.dart';
-import 'package:meetingmate/utils/infocard.dart';
-import 'package:meetingmate/viewmodels/all.providers.dart';
-import 'package:meetingmate/viewmodels/noteviewmodel/delete_noteviewmodel.dart';
-import 'package:meetingmate/viewmodels/noteviewmodel/past_noteviewmodel.dart';
-import 'package:meetingmate/viewmodels/settingsviewmodel.dart';
 import 'package:provider/provider.dart';
 
 class HistoryPage extends StatefulWidget {
@@ -89,7 +89,7 @@ class _HistoryPageState extends State<HistoryPage> {
           if (filteredNotes.isEmpty) {
             return Padding(
               padding: const EdgeInsets.all(16.0),
-              child:buildInfoMessage('Geçmişe ait not yok', isDark),
+              child:buildInfoMessage('Geçmişe ait not yok', isDark,AppColors.darkyellow,Colors.white),
             );
           }
 
@@ -124,6 +124,7 @@ class _HistoryPageState extends State<HistoryPage> {
                 child: Padding(
                   padding: const EdgeInsets.all(8.0),
                   child: Card(
+                    shadowColor: Colors.black,
                     elevation: 5,
                     shape: RoundedRectangleBorder(
                       borderRadius: BorderRadius.circular(12),

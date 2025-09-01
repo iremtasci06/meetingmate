@@ -1,7 +1,7 @@
 import 'dart:io';
+import 'package:Notlarim/models/audio_model.dart';
+import 'package:Notlarim/services/audio_service.dart';
 import 'package:flutter/material.dart';
-import 'package:meetingmate/models/audio_model.dart';
-import 'package:meetingmate/services/audio_service.dart';
 
 class AudioViewModel extends ChangeNotifier {
   final AudioService _audioService = AudioService();
