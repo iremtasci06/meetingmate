@@ -4,9 +4,6 @@ import 'package:flutter/material.dart';
 import 'dart:io';
 import 'package:provider/provider.dart';
 import 'package:flutter_image_compress/flutter_image_compress.dart';
-import 'dart:io';
-import 'package:flutter/material.dart';
-import 'package:flutter_image_compress/flutter_image_compress.dart';
 import 'package:flutter_easyloading/flutter_easyloading.dart';
 
 Future<XFile?> convertToWebP(File file) async {
@@ -25,15 +22,11 @@ Future<void> Kaydet(
     BuildContext context,
     String id,
     AudioNote note,
-    List<File> newImages, // sadece yeni seçilenler
+    List<File> newImages,
     ) async {
 
   final speechVM = context.read<SpeechViewModel>();
 
-  if (newImages.isEmpty) {
-    EasyLoading.showInfo('Önce resim eklemelisiniz!');
-    return;
-  }
 
   try {
     EasyLoading.show(status: 'Resimler işleniyor...');
@@ -48,10 +41,6 @@ Future<void> Kaydet(
       }),
     ).then((list) => list.whereType<File>().toList());
 
-    if (processedImages.isEmpty) {
-      EasyLoading.showInfo('Geçerli resim bulunamadı!');
-      return;
-    }
 
     EasyLoading.show(status: 'not kaydediliyor...');
 
@@ -66,6 +55,8 @@ Future<void> Kaydet(
         imageUrls: note.imageUrls,
       ),
       processedImages,
+
+
     );
     if(result == null){
       EasyLoading.showToast('Not kaydedildi');

@@ -82,7 +82,7 @@ class _RegaudioPageState extends State<RegaudioPage> {
           ),
           IconButton(
             icon: Icon(Icons.picture_as_pdf, color: AppColors.secondwhite),
-            onPressed: (images.isNotEmpty || SelectedImages.isNotEmpty)
+            onPressed: (!SelectedImages.isNotEmpty)
                 ? () {
               final note = AudioNote(
                 id: widget.id,

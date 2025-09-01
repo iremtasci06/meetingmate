@@ -17,8 +17,7 @@ void FontAc(BuildContext context) {
     context: context,
     shape: const RoundedRectangleBorder(
       borderRadius: BorderRadius.vertical(top: Radius.circular(20)),
-    ),
-    backgroundColor: Colors.grey[900], // Dark mode uyumlu
+    ), // Dark mode uyumlu
     builder: (context) {
       return Padding(
         padding: const EdgeInsets.all(16),
@@ -27,7 +26,7 @@ void FontAc(BuildContext context) {
           children: [
             const Text(
               "Font Seç",
-              style: TextStyle(fontSize: 20, fontWeight: FontWeight.bold, color: Colors.white),
+              style: TextStyle(fontSize: 20, fontWeight: FontWeight.bold,),
             ),
             const SizedBox(height: 10),
             ListView.separated(
@@ -37,10 +36,10 @@ void FontAc(BuildContext context) {
               itemBuilder: (context, index) {
                 String fontName = fonts[index];
                 return ListTile(
-                  leading: const Icon(Icons.font_download, color: Colors.white),
+                  leading: const Icon(Icons.font_download),
                   title: Text(
                     fontName,
-                    style: GoogleFonts.getFont(fontName, fontSize: 18, color: Colors.white),
+                    style: GoogleFonts.getFont(fontName, fontSize: 18,),
                   ),
                   onTap: () {
                     context.read<BottomBarProvider>().changeFont(fontName);

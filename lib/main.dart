@@ -37,6 +37,7 @@ void main() async {
   await initializeDateFormatting('tr_TR', null);
   //final rememberMe = RememberMe();
   //await rememberMe.loadRememberMe();
+  WidgetsFlutterBinding.ensureInitialized();
   runApp(
      Phoenix(
        child: MultiProvider(providers: [

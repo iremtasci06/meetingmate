@@ -117,19 +117,20 @@ Future<void> PDF(
       MaterialPageRoute(
         builder: (_) => Scaffold(
           appBar: CustomAppBar(title: 'PDF Önizleme'),
-          body: PdfPreview(
-            build: (format) async => pdfData,
-            allowPrinting: true,
-            allowSharing: true,
-            canChangePageFormat: true,
-            canChangeOrientation: true,
+          body:  PdfPreview(
+                    build: (format) async => pdfData,
+                    allowPrinting: true,
+                    allowSharing: true,
+                    canChangePageFormat: true,
+                    canChangeOrientation: true,
+                  ),
           ),
         ),
-      ),
     );
   } catch (e) {
     EasyLoading.dismiss();
     EasyLoading.showError('PDF oluşturulamadı: $e');
+    print('$e');
   }
 }
 
@@ -146,7 +147,6 @@ Future<Uint8List> _buildPdf(Map<String, dynamic> args) async {
   }
 
   final pdf = pw.Document();
-
   // Resimleri sırayla indir
   final List<pw.Widget> pdfImages = [];
   for (final url in imageUrls) {
@@ -157,8 +157,8 @@ Future<Uint8List> _buildPdf(Map<String, dynamic> args) async {
         pdfImages.add(
           pw.Column(
             children: [
-              pw.Image(image, width: 200, fit: pw.BoxFit.contain),
-              pw.SizedBox(height: 10),
+              pw.Padding(padding: pw.EdgeInsets.all(10),child:pw.Image(image, width: 150, fit: pw.BoxFit.contain) ),
+
             ],
           ),
         );
@@ -168,6 +168,23 @@ Future<Uint8List> _buildPdf(Map<String, dynamic> args) async {
       continue;
     }
   }
+  final List<pw.Widget> rows = [];
+  for (int i = 0; i < pdfImages.length; i += 2) {
+    // Her row için maksimum 2 resim
+    final rowChildren = <pw.Widget>[];
+    rowChildren.add(pdfImages[i]);
+    if (i + 1 < pdfImages.length) {
+      rowChildren.add(pdfImages[i + 1]);
+    }
+
+    rows.add(
+      pw.Row(
+        mainAxisAlignment: pw.MainAxisAlignment.start,
+        children: rowChildren,
+      ),
+    );
+  }
+
   pdf.addPage(
     pw.MultiPage(
       pageFormat: PdfPageFormat.a4,
@@ -199,7 +216,28 @@ Future<Uint8List> _buildPdf(Map<String, dynamic> args) async {
           textAlign: pw.TextAlign.justify,
         ),
         pw.SizedBox(height: 24),
-        ...pdfImages,
+
+       /*pw.Row(
+          mainAxisAlignment: pw.MainAxisAlignment.start,
+          children: pdfImages, // zaten widget listesi
+        ),*/
+        pw.Column(
+          children: rows,
+        ),
+        pw.Container(
+          width: double.infinity, // sayfa genişliğini kapla
+          padding: const pw.EdgeInsets.symmetric(vertical: 10), // üst-alt boşluk
+          child: pw.Center(
+            child: pw.Text(
+              'Akilli Defter',
+              style: pw.TextStyle(
+                fontSize: 20,
+                fontWeight: pw.FontWeight.bold,
+                color: PdfColors.grey, // yazı beyaz
+              ),
+            ),
+          ),
+        ),
       ],
 
     ),

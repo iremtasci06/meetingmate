@@ -1,3 +1,4 @@
+import 'package:Notlarim/utils/color.dart';
 import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:flutter/material.dart';
 
@@ -12,6 +13,7 @@ class AudioNote {
     required this.title,
     required this.notes,
     required this.imageUrls,
+
   });
 
   // Firebase'e kaydetmek için Map'e dönüştür
@@ -20,6 +22,7 @@ class AudioNote {
       'title': title,
       'notes': notes,
       'imageUrls': imageUrls,
+
     };
   }
 
@@ -30,6 +33,7 @@ class AudioNote {
       title: map['title'] ?? '',
       notes: map['notes'] ?? '',
       imageUrls: List<String>.from(map['imageUrls'] ?? []),
+
     );
   }
 }
