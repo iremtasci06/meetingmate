@@ -31,7 +31,7 @@ class AudioNote {
     return AudioNote(
       id: id,
       title: map['title'] ?? '',
-      notes: map['notes'] ?? '',
+      notes: map['gorevler_notlar'] ?? '',
       imageUrls: List<String>.from(map['imageUrls'] ?? []),
 
     );

@@ -1,7 +1,8 @@
-import 'package:Notlarim/View/Login/loginpage.dart';
-import 'package:Notlarim/View/Login/rememberme.dart';
-import 'package:Notlarim/View/SplashScreen.dart';
+import 'package:Notlarim/firebase_options.dart';
 import 'package:Notlarim/settings/modecolorsettings.dart';
+import 'package:Notlarim/view/giris/benihatirla.dart';
+import 'package:Notlarim/view/giris/girissayfa.dart';
+import 'package:Notlarim/view/splash_screen.dart';
 import 'package:Notlarim/viewmodels/all.providers.dart';
 import 'package:Notlarim/viewmodels/audioviewmodel/addviewmodel.dart';
 import 'package:Notlarim/viewmodels/audioviewmodel/delete_imageviewmodel.dart';
@@ -15,14 +16,15 @@ import 'package:Notlarim/viewmodels/settingsviewmodel.dart';
 import 'package:Notlarim/viewmodels/userviewmodel/delete_user_viewmodel.dart';
 import 'package:Notlarim/viewmodels/userviewmodel/login_viewmodel.dart';
 import 'package:Notlarim/viewmodels/userviewmodel/register_viewmodel.dart';
-import 'package:flutter/material.dart';
 import 'package:firebase_core/firebase_core.dart';
+import 'package:flutter/cupertino.dart';
+import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_easyloading/flutter_easyloading.dart';
 import 'package:flutter_phoenix/flutter_phoenix.dart';
-import 'package:provider/provider.dart';
-import 'firebase_options.dart';
 import 'package:intl/date_symbol_data_local.dart';
+import 'package:provider/provider.dart';
+
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
   await SystemChrome.setPreferredOrientations([
@@ -35,9 +37,9 @@ void main() async {
     options: DefaultFirebaseOptions.currentPlatform,
   );
   await initializeDateFormatting('tr_TR', null);
-  //final rememberMe = RememberMe();
-  //await rememberMe.loadRememberMe();
-  WidgetsFlutterBinding.ensureInitialized();
+
+  final rememberMe = RememberMe();
+  await rememberMe.loadRememberMe();
   runApp(
      Phoenix(
        child: MultiProvider(providers: [
@@ -55,13 +57,7 @@ void main() async {
          ChangeNotifierProvider(create: (_) => SpeechViewModel()),
          ChangeNotifierProvider(create: (_) => DeleteImageViewModel()),
          ChangeNotifierProvider(create: (_) => DeleteViewModel()), //user siler
-         //ChangeNotifierProvider(create: (_) => rememberMe),
-         ChangeNotifierProvider(
-           create: (_) {
-             final rm = RememberMe();
-             return rm;
-           },
-         ),
+         ChangeNotifierProvider.value(value: rememberMe),
          ChangeNotifierProvider(create: (_) => SifreYenile()),
          ChangeNotifierProvider<SettingsManager>(create: (_) => SettingsManager(),), // factory constructor hep aynı instance'ı döndürüyor),
        ],

@@ -166,7 +166,7 @@ class NoteServicee {
         await doc.reference.delete();
       }
 
-      final folderRef = FirebaseStorage.instance.ref().child("users/$userId/notes/$noteId");
+      final folderRef = FirebaseStorage.instance.ref().child("users/$userId/gorevler_notlar/$noteId");
       final files = await folderRef.listAll();
       for (var item in files.items) {
         await item.delete();

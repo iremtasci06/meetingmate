@@ -11,7 +11,7 @@ class UserService {
 
   final NoteServicee noteServicee = NoteServicee();
 
-  /// Kullanıcı ekleme (register)
+  /// Kullanıcı ekleme (kayit)
   Future<String?> addUser(Users user) async {
     try {
       // Kullanıcı adı çakışması kontrolü
@@ -42,7 +42,7 @@ class UserService {
     }
   }
 
-  /// Kullanıcı giriş (login)
+  /// Kullanıcı giriş (giris)
   Future<String?> loginUser(String name, String sifre,bool rememberMe) async {
     try {
       // Kullanıcı adından email bul

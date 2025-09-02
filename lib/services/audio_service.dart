@@ -1,10 +1,8 @@
 import 'dart:io';
 import 'package:Notlarim/models/audio_model.dart';
-import 'package:Notlarim/utils/color.dart';
 import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:firebase_storage/firebase_storage.dart';
-
 
 
 class AudioService {
