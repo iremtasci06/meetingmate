@@ -7,7 +7,6 @@ import 'package:flutter/material.dart';
 import 'package:flutter_easyloading/flutter_easyloading.dart';
 import 'package:flutter_image_compress/flutter_image_compress.dart';
 import 'package:provider/provider.dart';
-import 'package:speech_to_text/speech_to_text.dart' as stt;
 
 class AudioViewModel extends ChangeNotifier {
 
@@ -21,6 +20,8 @@ class AudioViewModel extends ChangeNotifier {
 
   String? _error;
   String? get error => _error;
+
+
 
   // AudioNote fetch etme fonksiyonu
   Future<void> fetchAudioNoteById(String noteId) async {

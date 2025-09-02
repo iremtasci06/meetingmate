@@ -66,6 +66,9 @@ class AudioService {
         title: note.title,
         notes: note.notes,
         imageUrls: allUrls,
+        font: note.font,
+        textcolor: note.textcolor,
+        titlecolor: note.titlecolor,
       );
     } catch (e) {
       print('Error saving audio: $e');
@@ -97,6 +100,9 @@ class AudioService {
       title: data['title'] ?? '',
       notes: data['notes'] ?? '',
       imageUrls: List<String>.from(data['imageUrls'] ?? []),
+      font: data['font'] ?? 'Roboto',
+      textcolor: data['textcolor'] ?? 0xFF000000,
+      titlecolor: data['titlecolor'] ?? 0xFF000000,
     );
   }
 

@@ -31,7 +31,7 @@ Future<pw.Font> loadFont(String fontName) async {
   }
 }
 
-void createPdf(BuildContext context, AudioNote note, List<dynamic> images) {
+void createPdf(BuildContext context, AudioNote note, List<dynamic> images,String id) {
   if(images.every((img) => img is! File)) {
     showDialog(
       context: context,
@@ -75,7 +75,7 @@ void createPdf(BuildContext context, AudioNote note, List<dynamic> images) {
               ),
               onPressed: () async {
                 Navigator.of(ctx).pop();
-                await PDF(context, note, images);
+                await PDF(context, note, images,id);
               },
               child: const Text("Tamam", style: TextStyle(color: Colors.white)),
             ),
@@ -88,11 +88,11 @@ void createPdf(BuildContext context, AudioNote note, List<dynamic> images) {
   }
   }
 Future<void> PDF(
-    BuildContext context, AudioNote note, List<dynamic> imageUrls) async {
-  final fontName = context.read<BottomBarProvider>().selectedFont;
+    BuildContext context, AudioNote note, List<dynamic> imageUrls,String id) async {
+  final fontName = context.read<BottomBarProvider>().getStyle(id).font;
   final customFont = await loadFont(fontName);
-  final textColor = context.read<BottomBarProvider>().selectedtextColor;
-  final titleColor = context.read<BottomBarProvider>().selectedtitleColor;
+  final textColor = context.read<BottomBarProvider>().getStyle(id).textColor;
+  final titleColor = context.read<BottomBarProvider>().getStyle(id).titleColor;
   final pdfImages = await Future.wait(imageUrls.map((url) async {
     final response = await http.get(Uri.parse(url));
     return pw.MemoryImage(response.bodyBytes);

@@ -27,6 +27,10 @@ class _RegaudioPageState extends State<RegaudioPage> {
   List<String> SelectedImages=[];
   List<File> mediaImages = [];
 
+  String? font;
+  int? textcolor;
+  int? titlecolor;
+
   void initState() {
     super.initState();
     Future.microtask(() {
@@ -35,8 +39,10 @@ class _RegaudioPageState extends State<RegaudioPage> {
         final note = vm.audioNote;
         if (note != null) {
           _titleController.text = note.title;
-          _contentController.text = note.notes;
-
+          _contentController.text = note.notes ;
+          font = note.font;
+          textcolor = note.textcolor;
+          titlecolor = note.titlecolor;
           // URL’leri direkt MediaViewModel’e gönder
           context.read<MediaViewModel>().setUrls(widget.id, note.imageUrls);
         }
@@ -58,39 +64,54 @@ class _RegaudioPageState extends State<RegaudioPage> {
     final settings = context.watch<SettingsManager>();
     final isDark = settings.themeMode == ThemeMode.dark;
     final speechVM = context.watch<SpeechViewModel>();
-    final selectedcolor = context.watch<BottomBarProvider>().selectedtextColor;
-    final selectedtitlecolor = context.watch<BottomBarProvider>().selectedtitleColor;
-    final String selectedfont = context.watch<BottomBarProvider>().selectedFont;
+    final bottomBarProvider = context.watch<BottomBarProvider>();
+
+    // Firebase null ise Provider’dan değer al
+    final selectedcolor = textcolor != null
+        ? Color(textcolor!)
+        : bottomBarProvider.getStyle(widget.id).textColor;
+    final selectedtitlecolor = titlecolor != null
+        ? Color(titlecolor!)
+        : bottomBarProvider.getStyle(widget.id).titleColor;
+    final selectedfont = font ?? bottomBarProvider.getStyle(widget.id).font;
     return Scaffold(
       appBar: CustomAppBar(
         title: 'Not Oluştur',
         actions: [
           IconButton(
-            icon: Icon(Icons.save,color: AppColors.secondwhite,),
-            onPressed: () async{
+            icon: Icon(
+              Icons.save,
+              color: AppColors.secondwhite,
+            ),
+            onPressed: () async {
               final note = AudioNote(
                 id: widget.id,
                 title: _titleController.text,
                 notes: _contentController.text,
                 imageUrls: SelectedImages.toList(),
+                font: selectedfont,
+                textcolor: selectedcolor.value,
+                titlecolor: selectedtitlecolor.value,
               );
 
-              Provider.of<AudioViewModel>(context,listen: false).saveAudioNote(context, widget.id, note, mediaImages);
+              await Provider.of<AudioViewModel>(context, listen: false)
+                  .saveAudioNote(context, widget.id, note, mediaImages);
             },
           ),
           IconButton(
             icon: Icon(Icons.picture_as_pdf, color: AppColors.secondwhite),
-            onPressed: (images.isNotEmpty || SelectedImages.isNotEmpty)
-                ? () {
+            onPressed: () {
               final note = AudioNote(
                 id: widget.id,
                 title: _titleController.text,
                 notes: _contentController.text,
                 imageUrls: SelectedImages.toList(),
+                font: selectedfont,
+                textcolor: selectedcolor.value,
+                titlecolor: selectedtitlecolor.value,
               );
-              createPdf(context, note, images);
+              createPdf(context, note, images, widget.id);
             }
-                : null, // veriler yoksa pasif
           ),
         ],
       ),
@@ -107,7 +128,9 @@ class _RegaudioPageState extends State<RegaudioPage> {
                 borderRadius: BorderRadius.circular(20),
                 boxShadow: [
                   BoxShadow(
-                    color:isDark ? Colors.white.withOpacity(0.4) :Colors.black.withOpacity(0.5),
+                    color: isDark
+                        ? Colors.white.withOpacity(0.4)
+                        : Colors.black.withOpacity(0.5),
                     blurRadius: 8,
                     offset: Offset(2, 2),
                   )
@@ -116,7 +139,11 @@ class _RegaudioPageState extends State<RegaudioPage> {
               child: TextField(
                 controller: _titleController,
                 textAlign: TextAlign.center,
-                style: GoogleFonts.getFont(selectedfont, fontSize: 20, color: selectedtitlecolor),
+                style: GoogleFonts.getFont(
+                  selectedfont,
+                  fontSize: 20,
+                  color: selectedtitlecolor,
+                ),
                 decoration: InputDecoration(
                   hintText: "Başlık",
                   hintStyle: TextStyle(color: Colors.grey[500]),
@@ -124,7 +151,7 @@ class _RegaudioPageState extends State<RegaudioPage> {
                   suffixIcon: IconButton(
                     icon: Icon(Icons.palette, color: AppColors.darkyellow),
                     onPressed: () {
-                      PaletteActitle(context);
+                      PaletteActitle(context, widget.id);
                     },
                   ),
                 ),
@@ -133,14 +160,16 @@ class _RegaudioPageState extends State<RegaudioPage> {
             const SizedBox(height: 20),
             // Not alanı
             Expanded(
-              child:  Container(
+              child: Container(
                 padding: const EdgeInsets.all(12),
                 decoration: BoxDecoration(
                   color: isDark ? Colors.grey[850] : Colors.white,
                   borderRadius: BorderRadius.circular(16),
                   boxShadow: [
                     BoxShadow(
-                      color: isDark ? Colors.white.withOpacity(0.4): Colors.black.withOpacity(0.5),
+                      color: isDark
+                          ? Colors.white.withOpacity(0.4)
+                          : Colors.black.withOpacity(0.5),
                       blurRadius: 10,
                       offset: Offset(2, 2),
                     )
@@ -151,7 +180,11 @@ class _RegaudioPageState extends State<RegaudioPage> {
                   controller: _contentController,
                   maxLines: null,
                   expands: true,
-                  style: GoogleFonts.getFont(selectedfont, fontSize: 18, color: selectedcolor),
+                  style: GoogleFonts.getFont(
+                    selectedfont,
+                    fontSize: 18,
+                    color: selectedcolor,
+                  ),
                   decoration: InputDecoration(
                     hintText: 'Notlarınızı buraya yazın...',
                     border: InputBorder.none,
@@ -160,6 +193,7 @@ class _RegaudioPageState extends State<RegaudioPage> {
               ),
             ),
             const SizedBox(height: 20),
+            // Resimler
             SizedBox(
               height: 100,
               child: images.isNotEmpty
@@ -217,7 +251,9 @@ class _RegaudioPageState extends State<RegaudioPage> {
                     borderRadius: BorderRadius.circular(40),
                     boxShadow: [
                       BoxShadow(
-                        color: isDark? Colors.white.withOpacity(0.5):Colors.black.withOpacity(0.5),
+                        color: isDark
+                            ? Colors.white.withOpacity(0.5)
+                            : Colors.black.withOpacity(0.5),
                         blurRadius: 10,
                         offset: Offset(2, 2),
                       )
@@ -225,14 +261,17 @@ class _RegaudioPageState extends State<RegaudioPage> {
                   ),
                   child: CircleAvatar(
                     radius: 28,
-                    backgroundColor: isDark ? AppColors.darkyellow : AppColors.darkyellow,
+                    backgroundColor: AppColors.darkyellow,
                     child: IconButton(
                       icon: Icon(
                         Icons.mic,
-                        color: speechVM.isListening ? AppColors.neongreen : Colors.white,
+                        color: speechVM.isListening
+                            ? AppColors.neongreen
+                            : Colors.white,
                         size: 28,
                       ),
-                      onPressed: () => speechVM.listen(contentController: _contentController),
+                      onPressed: () => speechVM.listen(
+                          contentController: _contentController),
                     ),
                   ),
                 ),
@@ -241,10 +280,9 @@ class _RegaudioPageState extends State<RegaudioPage> {
           ],
         ),
       ),
-      bottomNavigationBar:  CustomBottomBar(widget.id,sayac),
+      bottomNavigationBar: CustomBottomBar(widget.id, sayac),
     );
   }
-
 }
 
 Widget buildImage(dynamic image) {
@@ -256,7 +294,6 @@ Widget buildImage(dynamic image) {
       height: 70,
     );
   } else if (image is String) {
-    // Eğer URL
     if (image.startsWith('http')) {
       return Image.network(
         image,
@@ -265,7 +302,6 @@ Widget buildImage(dynamic image) {
         height: 70,
       );
     } else {
-      // Yerel dosya yolu string olarak gelmişse
       return Image.file(
         File(image),
         fit: BoxFit.cover,
@@ -274,5 +310,5 @@ Widget buildImage(dynamic image) {
       );
     }
   }
-  return SizedBox.shrink(); // Geçersiz veri geldiğinde boş göster
+  return SizedBox.shrink();
 }

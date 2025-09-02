@@ -3,7 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_colorpicker/flutter_colorpicker.dart';
 import 'package:provider/provider.dart';
 
-void PaletteAc(BuildContext context) {
+void PaletteAc(BuildContext context,String id) {
   showDialog(
     context: context,
     builder: (context) {
@@ -13,7 +13,7 @@ void PaletteAc(BuildContext context) {
           child: BlockPicker(
             pickerColor: Colors.orange,
             onColorChanged: (color) {
-              context.read<BottomBarProvider>().changeTextColor(color);
+              context.read<BottomBarProvider>().setTextColor(id,color);
             },
           ),
         ),
@@ -27,7 +27,7 @@ void PaletteAc(BuildContext context) {
     },
   );
 }
-void PaletteActitle(BuildContext context) {
+void PaletteActitle(BuildContext context,id) {
   showDialog(
     context: context,
     builder: (context) {
@@ -37,7 +37,7 @@ void PaletteActitle(BuildContext context) {
           child: BlockPicker(
             pickerColor: Colors.orange,
             onColorChanged: (color) {
-              context.read<BottomBarProvider>().changeTitleColor(color);
+              context.read<BottomBarProvider>().setTitleColor(id,color);
             },
           ),
         ),

@@ -17,7 +17,7 @@ class CustomBottomBar extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     int selectedIndex = context.watch<BottomBarProvider>().selectedIndex;
-    Color select = context.watch<BottomBarProvider>().selectedtextColor ?? Colors.yellow;
+    Color select = context.watch<BottomBarProvider>().getStyle(id).textColor;
 
     return BottomNavigationBar(
       currentIndex: selectedIndex,
@@ -27,9 +27,9 @@ class CustomBottomBar extends StatelessWidget {
         context.read<BottomBarProvider>().changeIndex(index);
 
         if (index == 0) {
-          FontAc(context);
+          FontAc(context,id);
         } else if (index == 1) {
-          PaletteAc(context);
+          PaletteAc(context,id);
         } else if (index == 2) {
           if (sayac < 4) {
             FotoorGaleri(context, id);

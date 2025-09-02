@@ -1,4 +1,5 @@
 
+import 'package:Notlarim/models/noteStyle.dart';
 import 'package:Notlarim/services/note_service.dart';
 import 'package:Notlarim/utils/color.dart';
 import 'package:flutter/foundation.dart';
@@ -39,6 +40,7 @@ class CalendarViewModel extends ChangeNotifier {
     notifyListeners();
   }
 }
+/*
 class BottomBarProvider extends ChangeNotifier {
   int _selectedIndex = 0;
   int get selectedIndex => _selectedIndex;
@@ -56,49 +58,77 @@ class BottomBarProvider extends ChangeNotifier {
   String _selectedFont = 'Roboto';
   String get selectedFont => _selectedFont;
 
-  BottomBarProvider() {
-    _loadPreferences();
-  }
-
   void changeTextColor(Color color) {
     _selectedtextColor = color;
-    _saveColor('textColor', color);
     notifyListeners();
   }
 
   void changeTitleColor(Color color) {
     _selectedtitleColor = color;
-    _saveColor('titleColor', color);
     notifyListeners();
   }
 
   void changeFont(String fontName) {
     _selectedFont = fontName;
-    _saveString('font', fontName);
     notifyListeners();
   }
 
-  // SharedPreferences işlemleri
-  Future<void> _saveColor(String key, Color color) async {
-    final prefs = await SharedPreferences.getInstance();
-    await prefs.setInt(key, color.value);
+  String _selectedFilter = 'Son 1 Hafta';
+
+  String get selectedFilter => _selectedFilter;
+
+  set selectedFilter(String value) {
+    _selectedFilter = value;
+    notifyListeners(); // değişiklik olduğunda UI yeniden çizilsin
+  }
+}*/
+class BottomBarProvider extends ChangeNotifier {
+
+  int _selectedIndex = 0;
+  int get selectedIndex => _selectedIndex;
+  void changeIndex(int index) {
+    _selectedIndex = index;
+    notifyListeners();
   }
 
-  Future<void> _saveString(String key, String value) async {
-    final prefs = await SharedPreferences.getInstance();
-    await prefs.setString(key, value);
+  // noteId -> NoteStyle
+  final Map<String, NoteStyle> _notesStyles = {};
+
+  NoteStyle getStyle(String noteId) {
+    return _notesStyles[noteId] ?? NoteStyle(
+      textColor: AppColors.darkyellow,
+      titleColor: AppColors.darkyellow,
+      font: 'Roboto',
+    );
   }
 
-  Future<void> _loadPreferences() async {
-    final prefs = await SharedPreferences.getInstance();
-    final textColorValue = prefs.getInt('textColor');
-    final titleColorValue = prefs.getInt('titleColor');
-    final fontValue = prefs.getString('font');
+  void setTextColor(String noteId, Color color) {
+    final style = getStyle(noteId);
+    _notesStyles[noteId] = NoteStyle(
+      textColor: color,
+      titleColor: style.titleColor,
+      font: style.font,
+    );
+    notifyListeners();
+  }
 
-    if (textColorValue != null) _selectedtextColor = Color(textColorValue);
-    if (titleColorValue != null) _selectedtitleColor = Color(titleColorValue);
-    if (fontValue != null) _selectedFont = fontValue;
+  void setTitleColor(String noteId, Color color) {
+    final style = getStyle(noteId);
+    _notesStyles[noteId] = NoteStyle(
+      textColor: style.textColor,
+      titleColor: color,
+      font: style.font,
+    );
+    notifyListeners();
+  }
 
+  void setFont(String noteId, String fontName) {
+    final style = getStyle(noteId);
+    _notesStyles[noteId] = NoteStyle(
+      textColor: style.textColor,
+      titleColor: style.titleColor,
+      font: fontName,
+    );
     notifyListeners();
   }
   String _selectedFilter = 'Son 1 Hafta';

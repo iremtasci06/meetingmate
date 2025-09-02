@@ -1,10 +1,11 @@
 import 'package:Notlarim/viewmodels/all.providers.dart';
+import 'package:Notlarim/viewmodels/audioviewmodel/addviewmodel.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:provider/provider.dart';
 
-void FontAc(BuildContext context) {
+void FontAc(BuildContext context,String id) {
   final fonts = [
     'Roboto',
     'Open Sans',
@@ -42,7 +43,7 @@ void FontAc(BuildContext context) {
                     style: GoogleFonts.getFont(fontName, fontSize: 18,),
                   ),
                   onTap: () {
-                    context.read<BottomBarProvider>().changeFont(fontName);
+                    context.read<BottomBarProvider>().setFont(fontName,id);
                     Navigator.pop(context);
                   },
                 );
