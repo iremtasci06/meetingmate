@@ -1,0 +1,57 @@
+import 'package:flutter/material.dart';
+import 'package:speech_to_text/speech_to_text.dart' as stt;
+class SpeechViewModel extends ChangeNotifier {
+  final stt.SpeechToText _speech = stt.SpeechToText();
+  bool _isListening = false;
+  bool get isListening => _isListening;
+
+  // Artık controller'lar dışarıdan verilecek
+  Future<void> listen({
+    required TextEditingController contentController,
+  }) async {
+    if (!_isListening) {
+      bool available = await _speech.initialize(
+        onStatus: (val) {
+          if (val == 'done' || val == 'notListening') {
+            _isListening = false;
+            notifyListeners();
+          } else if (val == 'listening') {
+            _isListening = true;
+            notifyListeners();
+          }
+        },
+        onError: (val) => print('Speech error: $val'),
+      );
+
+      if (available) {
+        _isListening = true;
+        notifyListeners();
+
+        String currentText = contentController.text;
+
+        _speech.listen(
+          onResult: (val) {
+            String newWords = val.recognizedWords;
+
+            if (!newWords.startsWith(currentText)) {
+              contentController.text = "$currentText $newWords";
+            } else {
+              contentController.text = newWords;
+            }
+
+            contentController.selection = TextSelection.fromPosition(
+              TextPosition(offset: contentController.text.length),
+            );
+          },
+          listenMode: stt.ListenMode.dictation,
+        );
+      }
+    } else {
+      _isListening = false;
+      notifyListeners();
+      _speech.stop();
+    }
+  }
+
+
+}

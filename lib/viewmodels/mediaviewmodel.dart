@@ -1,0 +1,59 @@
+import 'dart:io';
+import 'package:Notlarim/services/audio_service.dart';
+import 'package:flutter/material.dart';
+import 'package:image_picker/image_picker.dart';
+
+class MediaViewModel extends ChangeNotifier {
+  final ImagePicker _picker = ImagePicker();
+  AudioService audioService = AudioService();
+
+  final Map<String, List<File>> _noteImages = {};
+  final Map<String, List<String>> _noteUrls = {};
+
+  List<File> getImages(String noteId) => _noteImages[noteId] ?? [];
+  List<String> getUrls(String noteId) {
+    return _noteUrls[noteId] ?? [];
+  }
+
+  List<dynamic> getAllImages(String noteId) {
+    return [...getImages(noteId), ...getUrls(noteId)];
+  }
+
+  Future<void> pickFromCamera(String noteId) async {
+    final image = await _picker.pickImage(source: ImageSource.camera);
+    if (image != null) {
+      _noteImages.putIfAbsent(noteId, () => []);
+      _noteImages[noteId]!.add(File(image.path));
+      notifyListeners();
+    }
+  }
+
+  Future<void> pickFromGallery(String noteId) async {
+    final images = await _picker.pickMultiImage();
+    if (images.isNotEmpty) {
+      _noteImages.putIfAbsent(noteId, () => []);
+      _noteImages[noteId]!.addAll(images.map((img) => File(img.path)));
+      notifyListeners();
+    }
+  }
+
+  void removeImage(String noteId, int index) {
+    _noteImages[noteId]?.removeAt(index);
+    notifyListeners();
+  }
+  void removeAll(String noteId){
+    _noteImages.clear();
+    notifyListeners();
+  }
+
+  Future<void> deleteNoteById(String noteId, String url) async {
+    _noteUrls[noteId]?.remove(url);
+    await audioService.deleteNoteById(noteId, url);
+    notifyListeners();
+  }
+
+  void setUrls(String noteId, List<String> urls) {
+    _noteUrls[noteId] = urls;
+    notifyListeners();
+  }
+}
