@@ -38,48 +38,6 @@ class CalendarViewModel extends ChangeNotifier {
   }
 }
 
-/*
-class BottomBarProvider extends ChangeNotifier {
-  int _selectedIndex = 0;
-  int get selectedIndex => _selectedIndex;
-  void changeIndex(int index) {
-    _selectedIndex = index;
-    notifyListeners();
-  }
-
-  Color _selectedtextColor = AppColors.darkyellow;
-  Color get selectedtextColor => _selectedtextColor;
-
-  Color _selectedtitleColor = AppColors.darkyellow;
-  Color get selectedtitleColor => _selectedtitleColor;
-
-  String _selectedFont = 'Roboto';
-  String get selectedFont => _selectedFont;
-
-  void changeTextColor(Color color) {
-    _selectedtextColor = color;
-    notifyListeners();
-  }
-
-  void changeTitleColor(Color color) {
-    _selectedtitleColor = color;
-    notifyListeners();
-  }
-
-  void changeFont(String fontName) {
-    _selectedFont = fontName;
-    notifyListeners();
-  }
-
-  String _selectedFilter = 'Son 1 Hafta';
-
-  String get selectedFilter => _selectedFilter;
-
-  set selectedFilter(String value) {
-    _selectedFilter = value;
-    notifyListeners(); // değişiklik olduğunda UI yeniden çizilsin
-  }
-}*/
 class BottomBarProvider extends ChangeNotifier {
   int _selectedIndex = 0;
   int get selectedIndex => _selectedIndex;

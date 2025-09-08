@@ -3,7 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:provider/provider.dart';
 
-void FontAc(BuildContext context, String id) {
+void fontdialog(BuildContext context, String id) {
   final fonts = ['Roboto', 'Open Sans', 'Oswald', 'Montserrat', 'Merriweather'];
 
   showModalBottomSheet(
@@ -25,7 +25,7 @@ void FontAc(BuildContext context, String id) {
             ListView.separated(
               shrinkWrap: true,
               itemCount: fonts.length,
-              separatorBuilder: (_, __) => Divider(color: Colors.grey[700]),
+              separatorBuilder: (_, _) => Divider(color: Colors.grey[700]),
               itemBuilder: (context, index) {
                 String fontName = fonts[index];
                 return ListTile(

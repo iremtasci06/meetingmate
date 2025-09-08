@@ -158,9 +158,9 @@ class CalendarPage extends StatelessWidget {
           });
         },
         backgroundColor: Color(0xffb366ff),
-        child: Icon(Icons.add, color: Colors.white),
         tooltip: "Görev Ekle",
         shape: CircleBorder(),
+        child: Icon(Icons.add, color: Colors.white),
       ),
     );
   }

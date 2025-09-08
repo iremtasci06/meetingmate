@@ -23,26 +23,28 @@ class ImagePreviewPage extends StatelessWidget {
               showDialog(
                 context: context, // dışarıdaki context
                 builder: (ctx) => AlertDialog(
-                  title: Text('Silmek istediğinize emin misiniz?'),
-                  content: Text('Bu işlem geri alınamaz.'),
+                  backgroundColor: Colors.grey.shade800,
+                  title: Text('Silmek istediğinize emin misiniz?',style: TextStyle(color: Colors.white),),
+                  content: Text('Bu işlem geri alınamaz.',style: TextStyle(color: Colors.white,fontSize: 20)),
                   actions: [
                     TextButton(
                       onPressed: () => Navigator.pop(ctx), // dialog'u kapatır
-                      child: Text('Hayır'),
+                      child: Text('Hayır',style: TextStyle(color: Colors.white),),
                     ),
                     TextButton(
                       onPressed: () async {
                         if (image is File) {
                           mediaVM.removeImage(noteId, mediaVM.getImages(noteId).indexOf(image));
-                        }
-                        else if (image is String) {
+                        } else if (image is String) {
                           await mediaVM.deleteNoteById(noteId, image);
                         }
 
-                        Navigator.pop(ctx); // dialog'u kapat
-                        Navigator.pop(context); // sayfayı kapat ve not sayfasına dön
+                        if (!ctx.mounted || !context.mounted) return; // güvenlik
+
+                        Navigator.pop(ctx);     // dialog'u kapat
+                        Navigator.pop(context); // sayfayı kapat
                       },
-                      child: Text('Evet'),
+                      child: Text('Evet',style: TextStyle(color: Colors.red),),
                     ),
 
                   ],

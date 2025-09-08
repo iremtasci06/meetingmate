@@ -2,7 +2,6 @@ import 'dart:io';
 import 'package:Notlarim/models/audio_model.dart';
 import 'package:Notlarim/services/audio_service.dart';
 import 'package:Notlarim/viewmodels/mediaviewmodel.dart';
-import 'package:camera/camera.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_easyloading/flutter_easyloading.dart';
 import 'package:flutter_image_compress/flutter_image_compress.dart';

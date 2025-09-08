@@ -20,7 +20,7 @@ class SpeechViewModel extends ChangeNotifier {
             notifyListeners();
           }
         },
-        onError: (val) => print('Speech error: $val'),
+        onError: (val) => debugPrint('Speech error: $val'),
       );
 
       if (available) {

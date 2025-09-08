@@ -3,13 +3,13 @@ import 'package:Notlarim/viewmodels/mediaviewmodel.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
-void FotoorGaleri(BuildContext context,String id){
+void fotogaleri(BuildContext context,String id){
   final mediaVM= Provider.of<MediaViewModel>(context,listen:false);
   showDialog(
       context: context,
       builder: (ctx){
         return AlertDialog(
-          title: Text('İşlem seçiniz',style: AppFonts.Firstfont(color: Colors.white),textAlign: TextAlign.center,),
+          title: Text('İşlem seçiniz',style: AppFonts.Firstfont(color: Colors.deepPurple),textAlign: TextAlign.center,),
           shape: RoundedRectangleBorder(
             borderRadius: BorderRadius.circular(20),
           ),

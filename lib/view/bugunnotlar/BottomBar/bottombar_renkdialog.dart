@@ -3,7 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_colorpicker/flutter_colorpicker.dart';
 import 'package:provider/provider.dart';
 
-void PaletteAc(BuildContext context,String id) {
+void palettedialog(BuildContext context,String id) {
   showDialog(
     context: context,
     builder: (context) {
@@ -27,7 +27,7 @@ void PaletteAc(BuildContext context,String id) {
     },
   );
 }
-void PaletteActitle(BuildContext context,id) {
+void paletteactitle(BuildContext context,id) {
   showDialog(
     context: context,
     builder: (context) {

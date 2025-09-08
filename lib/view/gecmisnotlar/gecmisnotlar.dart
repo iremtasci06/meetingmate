@@ -26,13 +26,12 @@ class _HistoryPageState extends State<HistoryPage> {
   void initState() {
     super.initState();
     // Geçmiş notları yükle
-    Future.microtask(
-      () =>
+    WidgetsBinding.instance.addPostFrameCallback((_) {
           Provider.of<PastNoteViewModel>(
             context,
             listen: false,
-          ).fetchPastNotes(),
-    );
+          ).fetchPastNotes();
+    });
   }
 
   // Filtreleme fonksiyonu

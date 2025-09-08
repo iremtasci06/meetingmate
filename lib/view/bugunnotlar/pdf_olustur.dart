@@ -90,7 +90,7 @@ void createPdf(
               ),
               onPressed: () async {
                 Navigator.of(ctx).pop();
-                await PDF(context, note, images, id);
+                await pdf(context, note, images, id);
               },
               child: const Text("Tamam", style: TextStyle(color: Colors.white)),
             ),
@@ -103,16 +103,18 @@ void createPdf(
   }
 }
 
-Future<void> PDF(
+Future<void> pdf(
   BuildContext context,
   AudioNote note,
   List<dynamic> imageUrls,
   String id,
 ) async {
-  final fontName = context.read<BottomBarProvider>().getStyle(id).font;
+  final style = context.read<BottomBarProvider>().getStyle(id);
+  final fontName = style.font;
+  final textColor = style.textColor;
+  final titleColor = style.titleColor;
   final customFont = await loadFont(fontName);
-  final textColor = context.read<BottomBarProvider>().getStyle(id).textColor;
-  final titleColor = context.read<BottomBarProvider>().getStyle(id).titleColor;
+
   await Future.wait(
     imageUrls.map((url) async {
       final response = await http.get(Uri.parse(url));
@@ -127,8 +129,8 @@ Future<void> PDF(
       'note': note,
       'imageUrls': imageUrls,
       'font': customFont,
-      'textColor': textColor.value,
-      'titleColor': titleColor.value,
+      'textColor': textColor.toARGB32(),
+      'titleColor': titleColor.toARGB32(),
     });
 
     EasyLoading.dismiss();
@@ -155,7 +157,7 @@ Future<void> PDF(
   } catch (e) {
     EasyLoading.dismiss();
     EasyLoading.showError('PDF oluşturulamadı: $e');
-    print('$e');
+    debugPrint('$e');
   }
 }
 

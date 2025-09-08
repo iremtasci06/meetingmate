@@ -22,9 +22,10 @@ class _AddNotePageState extends State<AddNotePage> {
   @override
   void initState() {
     super.initState();
-    Future.microtask(() =>
-        Provider.of<NoteViewModel>(context, listen: false)
-            .fetchNotes(widget.time));
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      Provider.of<NoteViewModel>(context, listen: false)
+          .fetchNotes(widget.time);
+    });
   }
 
   @override

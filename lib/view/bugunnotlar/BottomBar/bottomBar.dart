@@ -27,12 +27,12 @@ class CustomBottomBar extends StatelessWidget {
         context.read<BottomBarProvider>().changeIndex(index);
 
         if (index == 0) {
-          FontAc(context,id);
+          fontdialog(context,id);
         } else if (index == 1) {
-          PaletteAc(context,id);
+          palettedialog(context,id);
         } else if (index == 2) {
           if (sayac < 4) {
-            FotoorGaleri(context, id);
+            fotogaleri(context, id);
           } else {
             EasyLoading.showToast('Sadece 4 resim ekleyebilirsiniz !');
           }

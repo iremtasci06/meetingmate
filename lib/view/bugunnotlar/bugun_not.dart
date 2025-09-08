@@ -23,15 +23,16 @@ class TodaymeetingsPage extends StatefulWidget {
 
 class _TodaymeetingsPageState extends State<TodaymeetingsPage> {
   @override
+  @override
   void initState() {
     super.initState();
-    Future.microtask(
-      () =>
-          Provider.of<TodayNoteViewModel>(
-            context,
-            listen: false,
-          ).fetchTodayNotes(),
-    );
+
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      Provider.of<TodayNoteViewModel>(
+        context,
+        listen: false,
+      ).fetchTodayNotes();
+    });
   }
 
   @override

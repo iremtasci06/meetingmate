@@ -29,13 +29,16 @@ class RememberMe extends ChangeNotifier {
     final prefs = await SharedPreferences.getInstance();
     await prefs.setBool('rememberMe', _rememberMe);
     if (_rememberMe) {
-      if (savedUsername != null)
+      if (savedUsername != null) {
         await prefs.setString('username', savedUsername!);
-      if (savedPassword != null)
+      }
+      if (savedPassword != null) {
         await prefs.setString('password', savedPassword!);
-    } else {
+      }
+      else {
       await prefs.remove('username');
       await prefs.remove('password');
+      }
     }
   }
 }

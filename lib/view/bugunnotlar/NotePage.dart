@@ -23,33 +23,35 @@ class RegaudioPage extends StatefulWidget {
 }
 
 class _RegaudioPageState extends State<RegaudioPage> {
-  TextEditingController _titleController = TextEditingController();
-  TextEditingController _contentController = TextEditingController();
-  List<String> SelectedImages = [];
+  final TextEditingController _titleController = TextEditingController();
+  final TextEditingController _contentController = TextEditingController();
+  List<String> selectedImages = [];
   List<File> mediaImages = [];
 
-  String? font;
-  int? textcolor;
-  int? titlecolor;
-
+  @override
   void initState() {
     super.initState();
-    Future.microtask(() {
+    Future.microtask(() async {
+      final tvm = context.read<BottomBarProvider>();
       final vm = context.read<AudioViewModel>();
-      vm.fetchAudioNoteById(widget.id).then((_) {
-        final note = vm.audioNote;
-        if (note != null) {
-          _titleController.text = note.title;
-          _contentController.text = note.notes;
-          font = note.font;
-          textcolor = note.textcolor;
-          titlecolor = note.titlecolor;
-          // URL’leri direkt MediaViewModel’e gönder
-          context.read<MediaViewModel>().setUrls(widget.id, note.imageUrls);
-        }
-      });
+      final mediaVM = context.read<MediaViewModel>();
+
+      await vm.fetchAudioNoteById(widget.id);
+
+      if (!mounted) return;
+
+      final note = vm.audioNote;
+      if (note != null) {
+        _titleController.text = note.title;
+        _contentController.text = note.notes;
+        tvm.setTextColor(widget.id, Color(note.textcolor));
+        tvm.setTitleColor(widget.id, Color(note.titlecolor));
+        tvm.setFont(widget.id, note.font);
+        mediaVM.setUrls(widget.id, note.imageUrls);
+      }
     });
   }
+
 
   @override
   void dispose() {
@@ -68,15 +70,9 @@ class _RegaudioPageState extends State<RegaudioPage> {
     final bottomBarProvider = context.watch<BottomBarProvider>();
 
     // Firebase null ise Provider’dan değer al
-    final selectedcolor =
-        textcolor != null
-            ? Color(textcolor!)
-            : bottomBarProvider.getStyle(widget.id).textColor;
-    final selectedtitlecolor =
-        titlecolor != null
-            ? Color(titlecolor!)
-            : bottomBarProvider.getStyle(widget.id).titleColor;
-    final selectedfont = font ?? bottomBarProvider.getStyle(widget.id).font;
+    final selectedcolor = bottomBarProvider.getStyle(widget.id).textColor;
+    final selectedtitlecolor =bottomBarProvider.getStyle(widget.id).titleColor;
+    final selectedfont = bottomBarProvider.getStyle(widget.id).font;
     return Scaffold(
       appBar: CustomAppBar(
         title: 'Not Oluştur',
@@ -88,10 +84,10 @@ class _RegaudioPageState extends State<RegaudioPage> {
                 id: widget.id,
                 title: _titleController.text,
                 notes: _contentController.text,
-                imageUrls: SelectedImages.toList(),
+                imageUrls: selectedImages.toList(),
                 font: selectedfont,
-                textcolor: selectedcolor.value,
-                titlecolor: selectedtitlecolor.value,
+                textcolor: selectedcolor.toARGB32(),
+                titlecolor: selectedtitlecolor.toARGB32(),
               );
 
               await Provider.of<AudioViewModel>(
@@ -107,10 +103,10 @@ class _RegaudioPageState extends State<RegaudioPage> {
                 id: widget.id,
                 title: _titleController.text,
                 notes: _contentController.text,
-                imageUrls: SelectedImages.toList(),
+                imageUrls: selectedImages.toList(),
                 font: selectedfont,
-                textcolor: selectedcolor.value,
-                titlecolor: selectedtitlecolor.value,
+                textcolor: selectedcolor.toARGB32(),
+                titlecolor: selectedtitlecolor.toARGB32(),
               );
               createPdf(context, note, images, widget.id);
             },
@@ -154,7 +150,7 @@ class _RegaudioPageState extends State<RegaudioPage> {
                   suffixIcon: IconButton(
                     icon: Icon(Icons.palette, color: AppColors.darkyellow),
                     onPressed: () {
-                      PaletteActitle(context, widget.id);
+                      paletteactitle(context, widget.id);
                     },
                   ),
                 ),
